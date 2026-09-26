@@ -1032,6 +1032,7 @@
             <control type="group">
                 <visible>$PARAM[condition]</visible>
                 <include>Background_StartUp</include>
+                <control type="videowindow" />
                 <include>Object_StartUp_Logo</include>
                 <control type="label">
                     <centertop>610</centertop>
@@ -1049,6 +1050,7 @@
                     <param name="haslabel">false</param>
                 </include>
             </control>
+
         </definition>
     </include>
 
