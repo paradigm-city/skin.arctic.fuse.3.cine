@@ -2,7 +2,6 @@
 <window type="dialog" id="1147">
 
     <defaultcontrol always="true">6007</defaultcontrol>
-    <onload>ClearProperty(OSD.CustomDialog.Switch,videoosd)</onload>
 
     <controls>
 
@@ -12,7 +11,7 @@
             <right>view_pad</right>
 
             <visible>!Window.IsActive(DialogPlayerProcessInfo.xml)</visible>
-            <visible>!Window.IsVisible(DialogSlider.xml)</visible>
+            <visible>!$EXP[Exp_OSD_SliderVisible]</visible>
 
             <control type="group">
                 <include content="OSD_Stream_Selector">
@@ -21,9 +20,13 @@
                     <param name="stream_type">subtitle</param>
                     <param name="header">$LOCALIZE[287]</param>
                     <param name="method">set_player_subtitle</param>
+                    <param name="slider">SubtitleDelay</param>
+                    <param name="slider_value">Player.SubtitleDelay</param>
+                    <param name="slider_header">$LOCALIZE[22006]</param>
                     <param name="enabled">VideoPlayer.SubtitlesEnabled</param>
                     <param name="toggle">true</param>
                     <param name="subtitles_focused">true</param>
+                    <param name="download">true</param>
                 </include>
             </control>
 
