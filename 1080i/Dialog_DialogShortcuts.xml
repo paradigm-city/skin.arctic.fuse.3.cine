@@ -687,7 +687,7 @@
 
     <expression name="DialogShortcuts_IsCombinedWidget_Expression">String.IsEqual(Container(22001).ListItem.Property(widget_combined),True)</expression>
 
-    <expression name="DialogShortcuts_IsStandardHubWidgets_Expression">[[String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=homewidgets) + String.IsEqual(Skin.String(HomeSwitcher.Home.Mode),Standard)] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1101widgets) + String.IsEqual(Skin.String(HomeSwitcher.1101.Mode),Standard)] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1102widgets) + String.IsEqual(Skin.String(HomeSwitcher.1102.Mode),Standard)] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1103widgets) + String.IsEqual(Skin.String(HomeSwitcher.1103.Mode),Standard)] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1104widgets) + String.IsEqual(Skin.String(HomeSwitcher.1104.Mode),Standard)] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1106widgets) + String.IsEqual(Skin.String(HomeSwitcher.1106.Mode),Standard)] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1107widgets) + String.IsEqual(Skin.String(HomeSwitcher.1107.Mode),Standard)] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1108widgets) + String.IsEqual(Skin.String(HomeSwitcher.1108.Mode),Standard)] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1109widgets) + String.IsEqual(Skin.String(HomeSwitcher.1109.Mode),Standard)]]</expression>
+    <expression name="DialogShortcuts_IsStandardHubWidgets_Expression">[[String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=homewidgets) + [String.IsEqual(Skin.String(HomeSwitcher.Home.Mode),Standard) | String.IsEqual(Skin.String(HomeSwitcher.Home.Mode),Simple)]] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1101widgets) + [String.IsEqual(Skin.String(HomeSwitcher.1101.Mode),Standard) | String.IsEqual(Skin.String(HomeSwitcher.1101.Mode),Simple)]] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1102widgets) + [String.IsEqual(Skin.String(HomeSwitcher.1102.Mode),Standard) | String.IsEqual(Skin.String(HomeSwitcher.1102.Mode),Simple)]] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1103widgets) + [String.IsEqual(Skin.String(HomeSwitcher.1103.Mode),Standard) | String.IsEqual(Skin.String(HomeSwitcher.1103.Mode),Simple)]] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1104widgets) + [String.IsEqual(Skin.String(HomeSwitcher.1104.Mode),Standard) | String.IsEqual(Skin.String(HomeSwitcher.1104.Mode),Simple)]] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1106widgets) + [String.IsEqual(Skin.String(HomeSwitcher.1106.Mode),Standard) | String.IsEqual(Skin.String(HomeSwitcher.1106.Mode),Simple)]] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1107widgets) + [String.IsEqual(Skin.String(HomeSwitcher.1107.Mode),Standard) | String.IsEqual(Skin.String(HomeSwitcher.1107.Mode),Simple)]] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1108widgets) + [String.IsEqual(Skin.String(HomeSwitcher.1108.Mode),Standard) | String.IsEqual(Skin.String(HomeSwitcher.1108.Mode),Simple)]] | [String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=1109widgets) + [String.IsEqual(Skin.String(HomeSwitcher.1109.Mode),Standard) | String.IsEqual(Skin.String(HomeSwitcher.1109.Mode),Simple)]]]</expression>
 
     <expression name="DialogShortcuts_HasCustomSubmenu_Expression">[String.IsEqual(Container(22001).ListItem.Property(path),Custom_Submenu)]</expression>
 
@@ -995,6 +995,7 @@
                     <param name="setting">HomeSwitcher.$INFO[Container(30000).ListItem.Property(window)]</param>
                     <param name="combined">$EXP[Exp_HubsWindow_Mode_Combined]</param>
                     <param name="wall">$EXP[Exp_HubsWindow_Mode_Wall]</param>
+                    <param name="simple">$EXP[Exp_HubsWindow_Mode_Simple]</param>
                 </include>
                 <visible>$PARAM[visible]</visible>
                 <visible>!$EXP[Exp_HubsWindow_Type_NextAired]</visible>
@@ -1403,7 +1404,13 @@
                         </control>
                         <control type="group">
                             <visible>$EXP[Exp_HubsWindow_Item_HasLayout]</visible>
-                            <include>HubsWindow_Preview_Screen</include>
+                            <include content="Wireframe_Hub_Screen">
+                                <param name="first">main_fg_12</param>
+                                <param name="standard">!$EXP[Exp_HubsWindow_Preview_Combined] + !$EXP[Exp_HubsWindow_Preview_Wall] + !$EXP[Exp_HubsWindow_Preview_Simple]</param>
+                                <param name="combined">$EXP[Exp_HubsWindow_Preview_Combined]</param>
+                                <param name="wall">$EXP[Exp_HubsWindow_Preview_Wall]</param>
+                                <param name="simple">$EXP[Exp_HubsWindow_Preview_Simple]</param>
+                            </include>
                         </control>
                         <control type="group">
                             <visible>$EXP[Exp_HubsWindow_Item_PowerPreview]</visible>
@@ -1436,210 +1443,6 @@
                 </control>
             </control>
         </control>
-    </include>
-
-    <!-- Hubs window (1115) preview: the mini home screen -->
-    <include name="HubsWindow_Preview_Screen">
-        <control type="group">
-            <left>25</left>
-            <right>24</right>
-
-            <!-- Standard and Combined: info panel above the widgets -->
-            <control type="group">
-                <visible>!$EXP[Exp_HubsWindow_Preview_Wall]</visible>
-                <control type="image">
-                    <top>31</top>
-                    <width>176</width>
-                    <height>25</height>
-                    <texture colordiffuse="main_fg_70">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <top>71</top>
-                    <width>227</width>
-                    <height>7</height>
-                    <texture colordiffuse="main_fg_50">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <top>87</top>
-                    <width>255</width>
-                    <height>6</height>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <top>100</top>
-                    <width>244</width>
-                    <height>6</height>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <top>111</top>
-                    <width>166</width>
-                    <height>6</height>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <top>128</top>
-                    <width>31</width>
-                    <height>9</height>
-                    <texture colordiffuse="main_fg_12">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>40</left>
-                    <top>128</top>
-                    <width>31</width>
-                    <height>9</height>
-                    <texture colordiffuse="main_fg_12">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>78</left>
-                    <top>128</top>
-                    <width>42</width>
-                    <height>9</height>
-                    <texture colordiffuse="main_fg_12">common/white.png</texture>
-                </control>
-            </control>
-
-            <!-- Standard: a row per widget with its label, the next one peeking in at the bottom -->
-            <control type="group">
-                <visible>!$EXP[Exp_HubsWindow_Preview_Combined] + !$EXP[Exp_HubsWindow_Preview_Wall]</visible>
-                <control type="image">
-                    <top>163</top>
-                    <width>73</width>
-                    <height>7</height>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <include content="HubsWindow_Preview_Row">
-                    <param name="top">184</param>
-                    <param name="item_h">98</param>
-                </include>
-                <control type="image">
-                    <top>295</top>
-                    <width>73</width>
-                    <height>7</height>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <include content="HubsWindow_Preview_Row">
-                    <param name="top">315</param>
-                    <param name="item_h">28</param>
-                </include>
-            </control>
-
-            <!-- Combined: one row with the widgets as tabs above it -->
-            <control type="group">
-                <visible>$EXP[Exp_HubsWindow_Preview_Combined]</visible>
-                <control type="grouplist">
-                    <top>161</top>
-                    <height>11</height>
-                    <orientation>horizontal</orientation>
-                    <itemgap>13</itemgap>
-                    <control type="image">
-                        <width>62</width>
-                        <texture colordiffuse="main_fg_90">common/white.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>75</width>
-                        <texture colordiffuse="main_fg_12">common/white.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>56</width>
-                        <texture colordiffuse="main_fg_12">common/white.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>66</width>
-                        <texture colordiffuse="main_fg_12">common/white.png</texture>
-                    </control>
-                </control>
-                <include content="HubsWindow_Preview_Row">
-                    <param name="top">184</param>
-                    <param name="item_h">98</param>
-                </include>
-            </control>
-
-            <!-- Wall: title, the widgets as tabs and a grid below them -->
-            <control type="group">
-                <visible>$EXP[Exp_HubsWindow_Preview_Wall]</visible>
-                <control type="image">
-                    <top>31</top>
-                    <width>176</width>
-                    <height>25</height>
-                    <texture colordiffuse="main_fg_70">common/white.png</texture>
-                </control>
-                <control type="grouplist">
-                    <top>78</top>
-                    <height>11</height>
-                    <orientation>horizontal</orientation>
-                    <itemgap>13</itemgap>
-                    <control type="image">
-                        <width>62</width>
-                        <texture colordiffuse="main_fg_90">common/white.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>75</width>
-                        <texture colordiffuse="main_fg_12">common/white.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>56</width>
-                        <texture colordiffuse="main_fg_12">common/white.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>66</width>
-                        <texture colordiffuse="main_fg_12">common/white.png</texture>
-                    </control>
-                </control>
-                <include content="HubsWindow_Preview_Row">
-                    <param name="top">105</param>
-                    <param name="item_h">98</param>
-                </include>
-                <include content="HubsWindow_Preview_Row">
-                    <param name="top">216</param>
-                    <param name="item_h">98</param>
-                </include>
-                <include content="HubsWindow_Preview_Row">
-                    <param name="top">327</param>
-                    <param name="item_h">16</param>
-                </include>
-            </control>
-        </control>
-    </include>
-
-    <!-- Hubs window (1115) preview: a row of placeholder posters -->
-    <include name="HubsWindow_Preview_Row">
-        <definition>
-            <control type="grouplist">
-                <top>$PARAM[top]</top>
-                <height>$PARAM[item_h]</height>
-                <orientation>horizontal</orientation>
-                <itemgap>13</itemgap>
-                <control type="image">
-                    <width>69</width>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <width>69</width>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <width>69</width>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <width>69</width>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <width>69</width>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <width>69</width>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-                <control type="image">
-                    <width>69</width>
-                    <texture colordiffuse="main_fg_30">common/white.png</texture>
-                </control>
-            </control>
-        </definition>
     </include>
 
     <!-- Hubs window (1115) preview: the options dialog (1170) opened from Power, its tiles following the tile layout -->
