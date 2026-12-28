@@ -389,6 +389,10 @@
     </variable>
 
     <!-- Spotlight label of the focused hub in the hubs window (1115) -->
+    <!-- Widget count of a custom hub for its Widgets button in the hubs window (1115). Live tv and add-ons hubs have sections instead -->
+    <variable name="Label_HubsWindow_Widgets">
+        <value condition="$EXP[Exp_HubsWindow_Type_Custom]">$INFO[Container(30921).NumItems,, $LOCALIZE[31022]]</value>
+    </variable>
     <variable name="Label_HubsWindow_Spotlight">
         <value condition="String.IsEqual(Container(30000).ListItem.Property(window),home) + !String.IsEmpty(Skin.String(HomeSwitcher.home.Spotlight.Label))">$INFO[Skin.String(HomeSwitcher.home.Spotlight.Label)]</value>
         <value condition="String.IsEqual(Container(30000).ListItem.Property(window),1101) + !String.IsEmpty(Skin.String(HomeSwitcher.1101.Spotlight.Label))">$INFO[Skin.String(HomeSwitcher.1101.Spotlight.Label)]</value>
@@ -400,6 +404,20 @@
         <value condition="String.IsEqual(Container(30000).ListItem.Property(window),1108) + !String.IsEmpty(Skin.String(HomeSwitcher.1108.Spotlight.Label))">$INFO[Skin.String(HomeSwitcher.1108.Spotlight.Label)]</value>
         <value condition="String.IsEqual(Container(30000).ListItem.Property(window),1109) + !String.IsEmpty(Skin.String(HomeSwitcher.1109.Spotlight.Label))">$INFO[Skin.String(HomeSwitcher.1109.Spotlight.Label)]</value>
         <value>$LOCALIZE[16018]</value>
+    </variable>
+
+    <variable name="Label_HubsWindow_PlayAction">
+        <value condition="$EXP[Exp_HubsWindow_PlayAction_Info]">$LOCALIZE[19033]</value>
+        <value condition="$EXP[Exp_HubsWindow_PlayAction_Context]">$LOCALIZE[31928]</value>
+        <value condition="$EXP[Exp_HubsWindow_PlayAction_Plot]">$LOCALIZE[207]</value>
+        <value>$LOCALIZE[571]</value>
+    </variable>
+
+    <variable name="Label_HubsWindow_BrowseAction">
+        <value condition="$EXP[Exp_HubsWindow_BrowseAction_Info]">$LOCALIZE[19033]</value>
+        <value condition="$EXP[Exp_HubsWindow_BrowseAction_Context]">$LOCALIZE[31928]</value>
+        <value condition="$EXP[Exp_HubsWindow_BrowseAction_Plot]">$LOCALIZE[207]</value>
+        <value>$LOCALIZE[571]</value>
     </variable>
 
     <!-- Hubs window (1115) settings header: Add hub shows the Power entry listed just above it -->
