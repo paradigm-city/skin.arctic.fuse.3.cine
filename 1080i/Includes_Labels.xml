@@ -207,6 +207,12 @@
         <value>$LOCALIZE[602]</value>
     </variable>
 
+    <variable name="Label_Setting_FlixArt_Visibility">
+        <value condition="Skin.String(Skin.FlixArt.Visibility,RowOnly)">$LOCALIZE[31007]</value>
+        <value condition="$EXP[Exp_FlixArt_IsOff]">$LOCALIZE[31623]</value>
+        <value>$LOCALIZE[571]</value>
+    </variable>
+
     <variable name="Label_Setting_Hub_Mode">
         <value condition="$EXP[Exp_HubsWindow_Mode_Combined]">$LOCALIZE[31845]</value>
         <value condition="$EXP[Exp_HubsWindow_Mode_Wall]">$LOCALIZE[31008]</value>
@@ -255,7 +261,7 @@
         <value condition="String.IsEqual(Container.SortMethod,$LOCALIZE[38079])">$INFO[ListItem.OriginalDate]</value>
         <value condition="String.IsEqual(Container.SortMethod,$LOCALIZE[20359])">$INFO[ListItem.Episode]</value>
         <value condition="String.IsEqual(Container.SortMethod,$LOCALIZE[20074])">$INFO[ListItem.MPAA]</value>
-        <value condition="String.IsEqual(Container.SortMethod,$LOCALIZE[38018])">$INFO[ListItem.UserRating]</value>
+        <value condition="String.IsEqual(Container.SortMethod,$LOCALIZE[38018])">$INFO[ListItem.UserRating,,.0]</value>
         <value>$INFO[ListItem.SortLetter]</value>
     </variable>
 

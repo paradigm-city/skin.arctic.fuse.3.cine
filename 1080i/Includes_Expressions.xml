@@ -150,6 +150,11 @@
     <!-- The crew dialog is showing the person details view instead of the crew list -->
     <expression name="Exp_DialogViewCrew_IsPerson">[!String.IsEmpty(Window.Property(person))]</expression>
 
+    <expression name="Exp_ButtonMenu_QueuedMusic">[!Player.HasMedia + Integer.IsGreater(Playlist.Length(music),1)]</expression>
+    <expression name="Exp_ButtonMenu_QueuedVideo">[!Player.HasMedia + !$EXP[Exp_ButtonMenu_QueuedMusic] + Integer.IsGreater(Playlist.Length(video),1)]</expression>
+    <expression name="Exp_ButtonMenu_MediaControls">[Player.HasMedia | $EXP[Exp_ButtonMenu_QueuedMusic] | $EXP[Exp_ButtonMenu_QueuedVideo]]</expression>
+    <expression name="Exp_ButtonMenu_StopLiveTV">[Window.IsVisible(1170) + VideoPlayer.Content(livetv)]</expression>
+
     <expression name="Exp_InfoDialogs_WidgetsGroup_HasFocus">[ControlGroup(5000).HasFocus()]</expression>
     <expression name="Exp_InfoDialogs_UsePersonArtwork">[String.IsEqual(ListItem.Property(tmdb_type),person) + !Skin.HasSetting(VideoInfo.Widgets.DisableOnlineGallery) + $EXP[Exp_TMDbHelper_IsData]]</expression>
     <expression name="Exp_InfoDialogs_CastCrew_IsCast">[String.IsEqual(Container(5029).ListItem.Property(crew_type),Cast)]</expression>
@@ -169,8 +174,18 @@
 
     <expression name="Exp_View_IsMedia">[Window.IsVisible(videos) | Window.IsVisible(music) | Window.IsVisible(programs) | Window.IsVisible(pictures) | Window.IsVisible(games) | $EXP[Exp_PVRWindows]]</expression>
 
-    <!-- Scrollbar -->
-    <expression name="Exp_BackgroundArtwork_IsHidden">[[![$EXP[Exp_InfoDialogs] | Window.IsVisible(1190)] + [Window.IsVisible(favouritesbrowser) | Window.IsVisible(weather) | !String.IsEmpty(Window.Property(Background.HideArtwork))]] | [[$EXP[Exp_InfoDialogs] | Window.IsVisible(1190)]]]</expression>
+    <!-- Background -->
+    <expression name="Exp_FlixArt_IsOff">[Skin.String(Skin.FlixArt.Visibility,Off)]</expression>
+
+    <expression name="Exp_BackgroundArtwork_IsHidden">
+        [$EXP[Exp_FlixArt_IsOff] |
+        [Skin.String(Skin.FlixArt.Visibility,RowOnly) + !$EXP[Hub_Spotlight_Visible_Expression] + [
+            !String.IsEmpty(Window(Home).Property(InfoPanel.FullSwitch)) | $EXP[Exp_PlainBackgroundWindows] |
+            Window.IsVisible(MyPVRGuide.xml) | [Window.IsVisible(MyPVRChannels.xml) + !Control.IsVisible(502)]
+        ]] |
+        $EXP[Exp_InfoDialogs] | Window.IsVisible(1190) | Window.IsVisible(favouritesbrowser) |
+        Window.IsVisible(weather) | !String.IsEmpty(Window.Property(Background.HideArtwork))]
+    </expression>
 
     <expression name="Exp_BackgroundArtwork_IsOverlay">[$EXP[Exp_BackgroundArtwork_IsHidden] | [!$EXP[Exp_InfoDialogs] + !String.IsEmpty(Window(Home).Property(Background.ShowOverlay))] | $EXP[Exp_InfoDialogs] | $EXP[Exp_PlainBackgroundWindows]]</expression>
 
