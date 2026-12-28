@@ -134,20 +134,20 @@
                     <height>67</height>
                     <aligny>top</aligny>
                     <font>font_mini</font>
-                    <label>$PARAM[top_title] [COLOR=panel_fg_30]•[/COLOR] $PARAM[sub_title]</label>
+                    <label>$PARAM[top_title] [COLOR=main_fg_30]•[/COLOR] $PARAM[sub_title]</label>
                     <align>left</align>
-                    <textcolor>panel_fg_70</textcolor>
+                    <textcolor>main_fg_70</textcolor>
                 </include>
 
                 <include content="Object_InfoCircle_Text_Top" condition="Skin.HasSetting(View.UseDetailedListLabels)">
-                    <textcolor>panel_fg_90</textcolor>
-                    <selectedcolor>panel_fg_90</selectedcolor>
+                    <textcolor>main_fg_90</textcolor>
+                    <selectedcolor>main_fg_90</selectedcolor>
                     <label>$PARAM[top_title]</label>
                 </include>
 
                 <include content="Object_InfoCircle_Text_Sub" condition="Skin.HasSetting(View.UseDetailedListLabels)">
-                    <textcolor>panel_fg_70</textcolor>
-                    <selectedcolor>panel_fg_70</selectedcolor>
+                    <textcolor>main_fg_70</textcolor>
+                    <selectedcolor>main_fg_70</selectedcolor>
                     <label>$PARAM[sub_title]</label>
                 </include>
             </control>
@@ -240,12 +240,8 @@
                 <include content="Animation_Fade_Out">
                     <param name="type">WindowClose</param>
                 </include>
-                <texture colordiffuse="7f000000">common/white.png</texture>
+                <texture colordiffuse="shadow_hard">common/white.png</texture>
             </control>
-
-            <!-- <control type="image">
-                <texture colordiffuse="panel_bg_70">special://skin/extras/backgrounds/overlay/combined_flixart.png</texture>
-            </control> -->
         </control>
     </include>
 
@@ -253,7 +249,7 @@
         <control type="image">
             <bottom>0</bottom>
             <height>256</height>
-            <texture colordiffuse="panel_bg_70" border="4,0,4,0">common/gradient-v.png</texture>
+            <texture colordiffuse="shadow_full" border="4,0,4,0">common/gradient-v.png</texture>
             <include>Animation_OSD_Fullscreen_Change</include>
             <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
         </control>
@@ -261,7 +257,7 @@
         <control type="image">
             <bottom>0</bottom>
             <height>768</height>
-            <texture colordiffuse="panel_bg_70" border="4,0,4,0">common/gradient-v.png</texture>
+            <texture colordiffuse="shadow_full" border="4,0,4,0">common/gradient-v.png</texture>
             <include>Animation_OSD_Fullscreen_Change</include>
             <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
             <visible>Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(1143) | Window.IsActive(1144) | Window.IsActive(1145) | Window.IsActive(1146) | Window.IsActive(1147) | Window.IsActive(1148) | Window.IsActive(1149) | Window.IsVisible(videobookmarks) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(1152) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml) | Window.IsActive(DialogSlider.xml)</visible>
@@ -270,11 +266,11 @@
 
     <include name="OSD_Stream_Pill">
         <include content="Info_Line_Pill_Text">
-            <param name="colordiffuse">panel_fg</param>
+            <param name="colordiffuse">main_fg</param>
             <param name="fill">12</param>
             <param name="texture">common/dialog.png</param>
             <param name="border">20</param>
-            <param name="textcolor">panel_fg_100</param>
+            <param name="textcolor">main_fg_100</param>
             <param name="font">font_tiny_bold</param>
             <param name="textoffsetx">20</param>
             <param name="textoffsety">0</param>
@@ -287,11 +283,11 @@
             <centertop>50%</centertop>
         </include>
         <include content="Info_Line_Pill_Text">
-            <param name="colordiffuse">panel_fg</param>
+            <param name="colordiffuse">main_fg</param>
             <param name="fill">12</param>
             <param name="texture">common/_none.png</param>
             <param name="border">20</param>
-            <param name="textcolor">panel_fg_70</param>
+            <param name="textcolor">main_fg_70</param>
             <param name="font">font_tiny_bold</param>
             <param name="textoffsetx">20</param>
             <param name="textoffsety">0</param>
@@ -336,21 +332,21 @@
                     <width>auto</width>
                     <aligny>center</aligny>
                     <font>font_head_bold</font>
-                    <textcolor>panel_fg_100</textcolor>
+                    <textcolor>main_fg_100</textcolor>
                     <label>$PARAM[header]</label>
                 </control>
                 <control type="label">
                     <width>auto</width>
                     <aligny>center</aligny>
                     <font>font_mini</font>
-                    <textcolor>panel_fg_70</textcolor>
+                    <textcolor>main_fg_70</textcolor>
                     <label>$INFO[Container($PARAM[id]).NumItems,, $LOCALIZE[31022]]</label>
                 </control>
                 <control type="label">
                     <width>auto</width>
                     <aligny>center</aligny>
                     <font>font_main</font>
-                    <textcolor>panel_fg_100</textcolor>
+                    <textcolor>main_fg_100</textcolor>
                     <label>•</label>
                 </control>
                 <include content="OSD_Stream_Pill">
@@ -455,7 +451,7 @@
         <param name="itemgap">32</param>
         <param name="visible">true</param>
         <param name="flipx">false</param>
-        <param name="icon_colordiffuse">panel_fg_70</param>
+        <param name="icon_colordiffuse">main_fg_70</param>
         <param name="iconoffset_condition">false</param>
         <param name="itemgap_mod">-</param>
         <definition>
@@ -542,7 +538,7 @@
                 </control>
 
                 <include content="Info_Title">
-                    <param name="colordiffuse">panel_fg</param>
+                    <param name="colordiffuse">main_fg</param>
                     <param name="container" />
                     <param name="listitem">VideoPlayer</param>
                     <param name="service">Player</param>
@@ -550,14 +546,14 @@
                 </include>
 
                 <include content="Info_Line">
-                    <param name="colordiffuse">panel_fg</param>
+                    <param name="colordiffuse">main_fg</param>
                     <param name="container" />
                     <param name="listitem">VideoPlayer</param>
                     <param name="override">true</param>
                 </include>
 
                 <include content="Info_Plot" condition="$PARAM[plot_visible]">
-                    <param name="colordiffuse">panel_fg</param>
+                    <param name="colordiffuse">main_fg</param>
                     <param name="listitem">VideoPlayer</param>
                     <param name="width">info_panel_w</param>
                     <param name="include_main">!VideoPlayer.Content(episodes)</param>
@@ -569,7 +565,7 @@
                 <control type="label">
                     <label>$INFO[VideoPlayer.Season,,x]$INFO[VideoPlayer.Episode,,. ]$INFO[VideoPlayer.Title]</label>
                     <height>40</height>
-                    <colordiffuse>panel_fg_70</colordiffuse>
+                    <colordiffuse>main_fg_70</colordiffuse>
                     <left>40</left>
                     <width>info_panel_w</width>
                     <visible>![$PARAM[plot_visible]]</visible>
@@ -580,7 +576,7 @@
                 <control type="label">
                     <label>$INFO[VideoPlayer.Tagline]</label>
                     <height>40</height>
-                    <colordiffuse>panel_fg_70</colordiffuse>
+                    <colordiffuse>main_fg_70</colordiffuse>
                     <left>40</left>
                     <width>info_panel_w</width>
                     <visible>![$PARAM[plot_visible]]</visible>
@@ -589,10 +585,11 @@
                 </control>
 
                 <include content="Info_Meta">
-                    <param name="colordiffuse">panel_fg</param>
+                    <param name="colordiffuse">main_fg</param>
                     <param name="listitem">VideoPlayer</param>
                     <param name="service">Player</param>
                     <param name="source_prefix">TMDbHelper.Player.</param>
+                    <param name="ratings_id">731</param>
                     <param name="status">Window(Home).Property(TMDbHelper.Player.Status)</param>
                     <param name="override_tvshow">VideoPlayer.Content(episodes)</param>
                     <param name="override_movie">VideoPlayer.Content(movies)</param>
@@ -614,7 +611,7 @@
             <align>left</align>
             <aligny>center</aligny>
             <label>$VAR[Label_OSD_Time]</label>
-            <textcolor>panel_fg_100</textcolor>
+            <textcolor>main_fg_100</textcolor>
             <font>font_main</font>
         </control>
         <control type="label">
@@ -625,7 +622,7 @@
             <align>right</align>
             <aligny>center</aligny>
             <label>$VAR[Label_OSD_Duration]</label>
-            <textcolor>panel_fg_100</textcolor>
+            <textcolor>main_fg_100</textcolor>
             <font>font_main</font>
         </control>
     </include>
@@ -677,14 +674,14 @@
             <width>100%</width>
             <height>10</height>
             <texturebg colordiffuse="00ffffff">progress/marker-bg.png</texturebg>
-            <righttexture colordiffuse="panel_fg_50">progress/marker.png</righttexture>
+            <righttexture colordiffuse="main_fg_50">progress/marker.png</righttexture>
             <info>Player.CutList</info>
         </control>
         <control type="ranges">
             <width>100%</width>
             <height>10</height>
             <texturebg colordiffuse="00ffffff">progress/marker-bg.png</texturebg>
-            <righttexture colordiffuse="panel_fg_50">progress/marker.png</righttexture>
+            <righttexture colordiffuse="main_fg_50">progress/marker.png</righttexture>
             <info>Player.Chapters</info>
         </control>
 
@@ -698,7 +695,7 @@
             <height>90</height>
             <centertop>50%</centertop>
             <texturebg colordiffuse="00ffffff">progress/slider_bg.png</texturebg>
-            <righttexture colordiffuse="panel_fg_100">progress/slider_nib_custom.png</righttexture>
+            <righttexture colordiffuse="main_fg_100">progress/slider_nib_custom.png</righttexture>
             <lefttexture />
             <midtexture />
             <visible>Player.SeekEnabled + !Pvr.IsPlayingTv + !Player.ChannelPreviewActive</visible>
@@ -714,7 +711,7 @@
             <centertop>50%</centertop>
             <info>Player.Progress</info>
             <texturebg colordiffuse="00ffffff">progress/slider_bg.png</texturebg>
-            <righttexture colordiffuse="panel_fg_100">progress/slider_nib_custom.png</righttexture>
+            <righttexture colordiffuse="main_fg_100">progress/slider_nib_custom.png</righttexture>
             <lefttexture />
             <midtexture />
             <visible>Player.SeekEnabled + Pvr.IsPlayingTv + !Player.ChannelPreviewActive</visible>
@@ -741,8 +738,8 @@
     <include name="OSD_Codecs">
         <param name="anchor">true</param>
         <param name="include_fps">true</param>
-        <param name="textcolor_sub">panel_fg_70</param>
-        <param name="textcolor_top">panel_fg_90</param>
+        <param name="textcolor_sub">main_fg_70</param>
+        <param name="textcolor_top">main_fg_90</param>
         <param name="itemgap">15</param>
         <param name="align">center</param>
         <definition>
@@ -993,7 +990,7 @@
             <orientation>vertical</orientation>
             <align>bottom</align>
             <include content="Info_Title">
-                <param name="colordiffuse">panel_fg</param>
+                <param name="colordiffuse">main_fg</param>
                 <param name="container" />
                 <param name="service">Player</param>
                 <param name="listitem">$PARAM[listitem]</param>
@@ -1006,7 +1003,7 @@
                 <height>50</height>
                 <control type="label">
                     <label>$PARAM[sub_label]</label>
-                    <textcolor>panel_fg_70</textcolor>
+                    <textcolor>main_fg_70</textcolor>
                     <font>font_main</font>
                     <height>40</height>
                     <centertop>38</centertop>
