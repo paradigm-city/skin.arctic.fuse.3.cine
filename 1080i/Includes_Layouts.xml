@@ -501,47 +501,41 @@
         </definition>
     </include>
 
+    <!-- Hubs window (1115) list row. The right side is left free for the move buttons -->
     <include name="Layout_ShortcutCategories">
         <param name="selected">false</param>
-        <param name="detailed">false</param>
-        <param name="variation">false</param>
         <param name="textcolor">dialog_fg</param>
-        <param name="misc">false</param>
         <definition>
 
             <include content="Object_Control" condition="$PARAM[selected]">
                 <param name="control">image</param>
                 <include>Texture_Menu_Highlight_H</include>
+                <!-- Half opacity while the row buttons (30910) are unfocused, like the settings categories -->
+                <animation effect="fade" start="100" end="50" condition="!ControlGroup(30910).HasFocus()">Conditional</animation>
+            </include>
+
+            <include content="HubsWindow_Row_Side" condition="!Skin.HasSetting(HomeSwitcher.Vertical)">
+                <param name="selected">$PARAM[selected]</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
             </include>
 
             <control type="group">
                 <left>15</left>
 
-                <include content="Layout_MenuList_Labels">
-                    <param name="detailed">$PARAM[detailed]</param>
-                    <param name="selected">$PARAM[selected]</param>
-                    <param name="textcolor">$PARAM[textcolor]</param>
-                </include>
-
-                <include content="Layout_MenuList_Icon">
-                    <param name="detailed">$PARAM[detailed]</param>
-                    <param name="selected">$PARAM[selected]</param>
-                    <param name="textcolor">$PARAM[textcolor]</param>
-                </include>
-
                 <control type="group">
-                    <width>40</width>
-                    <right>30</right>
-                    <visible>$PARAM[variation]</visible>
-                    <include condition="!$PARAM[selected]" content="Object_IsSelected_Checkmark">
-                        <param name="selected">$PARAM[misc]</param>
-                        <param name="color_off">$PARAM[textcolor]_30</param>
-                        <param name="color_on">$PARAM[textcolor]_70</param>
-                    </include>
-                    <include condition="$PARAM[selected]" content="Object_IsSelected_Checkmark_Focus">
-                        <param name="selected">$PARAM[misc]</param>
+                    <right>50</right>
+                    <include content="Layout_MenuList_Labels">
+                        <param name="detailed">false</param>
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="textcolor">$PARAM[textcolor]</param>
                     </include>
                 </control>
+
+                <include content="Layout_MenuList_Icon">
+                    <param name="detailed">false</param>
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="textcolor">$PARAM[textcolor]</param>
+                </include>
 
             </control>
 
