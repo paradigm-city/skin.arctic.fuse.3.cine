@@ -115,7 +115,7 @@
         <value condition="Skin.String(Background.Style,bauhaus)">$LOCALIZE[31853]</value>
         <value condition="Skin.String(Background.Style,expressionist)">$LOCALIZE[31855]</value>
         <value condition="Skin.String(Background.Style,mosaic)">$LOCALIZE[31857]</value>
-        <value condition="Skin.String(Background.Style,surrealist) | String.IsEmpty(Skin.String(Background.Style))">$LOCALIZE[31860]</value>
+        <value condition="Skin.String(Background.Style,surrealist)">$LOCALIZE[31860]</value>
         <value condition="Skin.String(Background.Style,couture)">$LOCALIZE[31869]</value>
         <value condition="Skin.String(Background.Style,masquerade)">$LOCALIZE[31870]</value>
         <value condition="Skin.String(Background.Style,anime)">$LOCALIZE[31884]</value>
@@ -988,6 +988,12 @@
         <value condition="!String.IsEmpty(Window.Property(tvshowtitle))">$INFO[Window.Property(tvshowtitle)]$VAR[Label_OSD_UpNext_Plot_Episode_Number, [COLOR=main_fg_30]•[/COLOR] ,]$INFO[Window.Property(year), [COLOR=main_fg_30]•[/COLOR] ,]$INFO[Window.Property(rating), [COLOR=main_fg_30]•[/COLOR] ,]</value>
         <value condition="!String.IsEmpty(Window.Property(year))">$INFO[Window.Property(year)]$INFO[Window.Property(rating), [COLOR=main_fg_30]•[/COLOR] ,]</value>
         <value>$INFO[Window.Property(rating)]</value>
+    </variable>
+
+    <variable name="Label_OSD_JellyfinSkip_SubTitle">
+        <value condition="!String.IsEmpty(VideoPlayer.TvShowTitle)">$INFO[VideoPlayer.TvShowTitle]$VAR[Label_OSD_Plot_Episode_Number, [COLOR=main_fg_30]•[/COLOR] ,]$INFO[VideoPlayer.Year, [COLOR=main_fg_30]•[/COLOR] ,]$INFO[VideoPlayer.Rating, [COLOR=main_fg_30]•[/COLOR] ,]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Year)">$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Rating, [COLOR=main_fg_30]•[/COLOR] ,]</value>
+        <value>$INFO[VideoPlayer.Rating]</value>
     </variable>
 
 
