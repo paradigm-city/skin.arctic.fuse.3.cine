@@ -111,10 +111,10 @@
 
     <expression name="Exp_Hubs_Spotlight_SlideDown">[Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301)]</expression>
 
-    <!-- Hub navigation wraps around only when neither the Search entry nor the Power button ends the menu -->
-    <expression name="Exp_Hubs_Menu_Loopback">[[Skin.HasSetting(HomeSwitcher.DisableSearch) + Skin.HasSetting(HomeSwitcher.LoopBack)] | Skin.HasSetting(HomeSwitcher.Vertical)]</expression>
+    <!-- Power ends either menu. With Power disabled, the vertical menu always wraps and the horizontal menu wraps when Search is disabled -->
+    <expression name="Exp_Hubs_Menu_Loopback">!$EXP[Exp_Hubs_Power_IsEnabled] + [Skin.HasSetting(HomeSwitcher.DisableSearch) | Skin.HasSetting(HomeSwitcher.Vertical)]</expression>
     <!-- LoopBack disables the Power button -->
-    <expression name="Exp_Hubs_Power_IsEnabled">[!Skin.HasSetting(HomeSwitcher.LoopBack) + !Skin.HasSetting(HomeSwitcher.Vertical)]</expression>
+    <expression name="Exp_Hubs_Power_IsEnabled">[!Skin.HasSetting(HomeSwitcher.LoopBack)]</expression>
 
     <expression name="Exp_Hubs_SlideInfo">[!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + !Skin.HasSetting(HomeSwitcher.Vertical)]</expression>
 
@@ -185,7 +185,8 @@
         [Skin.String(Background.Style,expressionist) + System.AddonIsEnabled(resource.images.arctic.backgrounds.expressionist)] |
         [Skin.String(Background.Style,mosaic) + System.AddonIsEnabled(resource.images.arctic.backgrounds.mosaic)] |
         [Skin.String(Background.Style,couture) + System.AddonIsEnabled(resource.images.arctic.backgrounds.couture)] |
-        [Skin.String(Background.Style,masquerade) + System.AddonIsEnabled(resource.images.arctic.backgrounds.masquerade)]
+        [Skin.String(Background.Style,masquerade) + System.AddonIsEnabled(resource.images.arctic.backgrounds.masquerade)] |
+        [Skin.String(Background.Style,anime) + System.AddonIsEnabled(resource.images.arctic.backgrounds.anime)]
     </expression>
 
     <expression name="Exp_FurnitureBusy_AnimationCond_DialogExtendedProgressBar">[Window.IsActive(DialogNotification.xml) | Window.IsActive(DialogBusy.xml) | Window.IsActive(DialogVolumeBar.xml)]</expression>
@@ -249,6 +250,12 @@
     <expression name="Exp_DialogSlider_RulerDecimal">[$EXP[Exp_DialogSlider_CentreScale] | $EXP[Exp_DialogSlider_Zoom] | [Window.IsVisible(1149) + Player.TempoEnabled]]</expression>
     <expression name="Exp_DialogSlider_RulerSpeed">[$EXP[Exp_DialogSlider_LeftScale] | [Window.IsVisible(1149) + !Player.TempoEnabled]]</expression>
     <expression name="Exp_OSD_StreamRows">[Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148)]</expression>
+    <expression name="Exp_DialogSelect_Standard">[!Window.IsActive(12015) + String.IsEmpty(Window(Home).Property(SkinViewtypes.DialogIsActive)) + ![Window.IsDialogTopMost(gamevideofilter) | Window.IsDialogTopMost(gamestretchmode) | Window.IsDialogTopMost(gamesaves) | Window.IsDialogTopMost(gamevideorotation) | Window.IsDialogTopMost(ingamesaves)]]</expression>
+    <expression name="Exp_OSD_DialogSelect">[Window.IsVisible(fullscreenvideo) + Window.IsVisible(DialogSelect.xml) + $EXP[Exp_DialogSelect_Standard]]</expression>
+    <expression name="Exp_OSD_DialogSubtitles">[Window.IsVisible(fullscreenvideo) + Window.IsVisible(DialogSubtitles.xml)]</expression>
+    <expression name="Exp_DialogSubtitles_NoResults">Integer.IsEqual(Container(120).NumItems,0)</expression>
+    <expression name="Exp_DialogSubtitles_HasPages">Integer.IsGreater(Container(120).NumPages,1)</expression>
+    <expression name="Exp_OSD_SpotlightList">[Window.IsVisible(DialogSettings.xml) | $EXP[Exp_OSD_StreamRows] | $EXP[Exp_OSD_DialogSelect] | $EXP[Exp_OSD_DialogSubtitles]]</expression>
     <expression name="Exp_StreamRow_HasTags">[!String.IsEmpty(ListItem.Property(codec)) | !String.IsEmpty(ListItem.Property(tags))]</expression>
     <expression name="Exp_StreamRow_IsStream">!String.IsEmpty(ListItem.Property(isfolder))</expression>
     <expression name="Exp_OSD_HideControls">[Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(videobookmarks) | Window.IsActive(pvrosdguide) | Window.IsActive(pvrosdchannels) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml)]</expression>
