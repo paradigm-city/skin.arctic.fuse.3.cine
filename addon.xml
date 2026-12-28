@@ -42,7 +42,7 @@
 - Uncropped thumb fallback for items without fanart
 - Random genre widget sorting, Random Album Artists shortcut, skin music playlists open the music library</news>
         <assets>
-            <icon>icon.png</icon>
+            <icon>icon2.png</icon>
             <fanart>fanart.jpg</fanart>
         </assets>
     </extension>
