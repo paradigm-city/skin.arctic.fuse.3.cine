@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 
-    <variable name="Image_FlixArt_MaskPath">
-        <value condition="Skin.String(Skin.FlixArt.Size,Large)">special://skin/extras/diffuse/flixart/1440x810/</value>
-        <value condition="Skin.String(Skin.FlixArt.Size,ExtraLarge)">special://skin/extras/diffuse/flixart/1600x900/</value>
-        <value>special://skin/extras/diffuse/flixart/1280x720/</value>
-    </variable>
-
-    <variable name="Image_FlixArt_Inverse">
-        <value condition="$EXP[Exp_TMDbHelper_IsBlur]">$VAR[Image_FlixArt_MaskPath,,flixart_invert.png]</value>
-        <value>$VAR[Image_FlixArt_MaskPath,,flixart_new_invert.png]</value>
-    </variable>
-
     <variable name="Image_FlixArt_FullscreenInverse">
         <value condition="$EXP[Exp_TMDbHelper_IsBlur]">special://skin/extras/diffuse/flixart/1920x1080/flixart_invert.png</value>
         <value>special://skin/extras/diffuse/flixart/1920x1080/flixart_new_invert.png</value>
@@ -44,6 +33,7 @@
     </variable>
 
     <variable name="Image_StyledBackground_Path">
+        <value condition="Skin.String(Background.Style,goldenage)">resource://resource.images.arctic.backgrounds.goldenage/midnight_champagne/</value>
         <value>resource://resource.images.arctic.backgrounds.$INFO[Skin.String(Background.Style)]/</value>
     </variable>
 
@@ -83,6 +73,16 @@
         <value condition="String.IsEmpty(Skin.String(Background.Style))">$VAR[Image_SimpleBackground]</value>
 
         <value condition="$EXP[Exp_IsGenre] | Container.Content(genres)">$VAR[Image_GenreBackground]</value>
+
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.Contains(ListItem.FolderPath,recentlyaddedmovies) | String.Contains(ListItem.FolderPath,NewMovies.xsp) | String.IsEqual(ListItem.Label,$LOCALIZE[20386]) | [String.IsEqual(ListItem.Label,$LOCALIZE[20382]) + String.Contains(Container.FolderPath,/movies/)]]">$VAR[Image_StyledBackground_Path,,content/recentlyaddedmovies.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.Contains(ListItem.FolderPath,InProgressMovies.xsp) | [String.IsEqual(ListItem.Label,$LOCALIZE[575]) + String.Contains(Container.FolderPath,/movies/)]]">$VAR[Image_StyledBackground_Path,,content/inprogressmovies.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.Contains(ListItem.FolderPath,recentlyaddedepisodes) | String.Contains(ListItem.FolderPath,NewShows.xsp) | String.Contains(ListItem.FolderPath,NewEpisodes.xsp) | String.IsEqual(ListItem.Label,$LOCALIZE[20387]) | [String.IsEqual(ListItem.Label,$LOCALIZE[20382]) + String.Contains(Container.FolderPath,/tvshows/)]]">$VAR[Image_StyledBackground_Path,,content/recentlyaddedtvshows.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.Contains(ListItem.FolderPath,inprogressshows) | String.Contains(ListItem.FolderPath,inprogresstvshows) | String.Contains(ListItem.FolderPath,InProgressEpisodes.xsp) | [String.IsEqual(ListItem.Label,$LOCALIZE[575]) + String.Contains(Container.FolderPath,/tvshows/)]]">$VAR[Image_StyledBackground_Path,,content/inprogresstvshows.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.Contains(ListItem.FolderPath,/top100/) | String.IsEqual(ListItem.Label,$LOCALIZE[271]) | String.IsEqual(ListItem.Label,$LOCALIZE[10504]) | String.IsEqual(ListItem.Label,$LOCALIZE[10505])]">$VAR[Image_StyledBackground_Path,,content/top100.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.Contains(ListItem.FolderPath,recentlyaddedalbums) | String.IsEqual(ListItem.Label,$LOCALIZE[359])]">$VAR[Image_StyledBackground_Path,,content/recentlyaddedalbums.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.Contains(ListItem.FolderPath,recentlyplayedalbums) | String.IsEqual(ListItem.Label,$LOCALIZE[517])]">$VAR[Image_StyledBackground_Path,,content/recentlyplayedalbums.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.Contains(ListItem.FolderPath,compilations.xml) | String.Contains(ListItem.FolderPath,compilation=true) | String.IsEqual(ListItem.Label,$LOCALIZE[521])]">$VAR[Image_StyledBackground_Path,,content/compilations.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.Contains(ListItem.FolderPath,/singles) | String.IsEqual(ListItem.Label,$LOCALIZE[1050])]">$VAR[Image_StyledBackground_Path,,content/singles.jpg]</value>
 
         <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[135])">$VAR[Image_StyledBackground_Path,,content/genres.jpg]</value>
         <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[20388])">$VAR[Image_StyledBackground_Path,,content/studios.jpg]</value>
