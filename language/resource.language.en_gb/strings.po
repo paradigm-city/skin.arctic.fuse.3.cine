@@ -3508,3 +3508,11 @@ msgstr ""
 msgctxt "#31879"
 msgid "Output"
 msgstr ""
+
+msgctxt "#31881"
+msgid "Select whether the item details are shown as plain text or as pills."
+msgstr ""
+
+msgctxt "#31882"
+msgid "Pill"
+msgstr ""
