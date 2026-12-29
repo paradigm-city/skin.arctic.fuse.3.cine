@@ -3,15 +3,17 @@
         "skinstring_lastbuildtime": "Skin.String(Shortcuts.RebuildDateTime)",
         "skinstring_homename": "Skin.String(HomeSwitcher.Home.Name)",
         "label_homeicons": "$VAR[Label_Setting_HomeIcons]",
-        "system_language": "System.Language"
+        "system_language": "System.Language",
+        "skin_font": "Skin.Font"
     },
     "encode": {
         "skinstring_homename": "{skinstring_homename}",
         "label_homeicons": "{label_homeicons}",
-        "system_language": "{system_language}"
+        "system_language": "{system_language}",
+        "skin_font": "{skin_font}"
     },
     "actions": [
         "route=run_executebuiltin=special://skin/shortcuts/skinvariables-migrate.json&use_rules=True",
-        "route=action=buildtemplate&background=true&lastbuildtime={skinstring_lastbuildtime}&homename={skinstring_homename}&homeicons={label_homeicons}&language={system_language}"
+        "route=action=buildtemplate&background=true&lastbuildtime={skinstring_lastbuildtime}&homename={skinstring_homename}&homeicons={label_homeicons}&language={system_language}&font={skin_font}"
     ]
 }

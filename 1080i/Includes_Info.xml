@@ -413,8 +413,8 @@
         <param name="width">2</param>
         <param name="caption_width">200</param>
         <param name="min_width">0</param>
-        <param name="caption_top">-13</param>
-        <param name="value_top">7</param>
+        <param name="caption_top">-10</param>
+        <param name="value_top">6</param>
         <definition>
             <control type="group">
                 <width>$PARAM[width]</width>
