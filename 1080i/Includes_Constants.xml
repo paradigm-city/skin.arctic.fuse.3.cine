@@ -95,7 +95,7 @@
     <constant name="info_title_w">640</constant>
     <constant name="info_title_h">140</constant>
     <constant name="info_title_logo_h">135</constant>
-    <constant name="info_tag_offset_y">-4</constant>
+    <constant name="info_tag_offset_y">-3</constant>
 
     <!-- Widgets -->
     <constant name="hub_spotlight_h">40</constant>
@@ -147,8 +147,9 @@
     <constant name="-osd_itemgap">-30</constant>
 
     <!-- OSD Stream Rows -->
-    <constant name="osd_streamrow_w">800</constant>
-    <constant name="osd_streamrow_h">80</constant>
+    <constant name="osd_streamrow_w">680</constant>
+    <constant name="osd_streamrow_h">64</constant>
+    <constant name="osd_selectrow_w">800</constant>
 
     <!-- Background Fadetime -->
     <constant name="background_fadetime">400</constant>

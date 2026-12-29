@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <!-- Sync ruler for DialogSlider. The ruler matches the OSD settings list width, under the spotlight, with its baseline 140 from the top of DialogSlider_Ruler
-         on the same line as the OSD header divider. Steps are 9px apart with step 0 at the left end. Minor ticks fall on every second step, major ticks every ten steps (90px scales) or eight (72px scales). -->
+    <!-- Sync ruler for DialogSlider. The ruler is 560px wide and stands above the spotlight, with its baseline 140 from the top of DialogSlider_Ruler. Steps are 7px apart with step 0 at the left end. Minor ticks fall on every second step, major ticks every ten steps (70px scales) or eight (56px scales). -->
 
-    <!-- One step of the ruler, a 140px group as tall as the layer and centred on its 9px slice of the baseline. The grouplists overlap the groups so each starts 9px after the last.
+    <!-- One step of the ruler, a 140px group as tall as the layer and centred on its 7px slice of the baseline. The grouplists overlap the groups so each starts 7px after the last.
          Every piece is placed from the slice: centred on it, or standing on it by its bottom. Groups always stay visible so the grouplist keeps its spacing; each piece has its own condition.
          Back layer (front false): the minor tick on even steps, the major tick and label where the scale has one, and the fill.
          Front layer (front true): the nib, drawn over the back layer.
@@ -23,10 +22,10 @@
             <control type="group">
             <centerleft>50%</centerleft>
             <centertop>50%</centertop>
-            <width>9</width>
+            <width>7</width>
             <height>2</height>
             <include content="DialogSlider_RulerStep_Tick" condition="![$PARAM[front]] + $PARAM[minor]">
-                <param name="height">10</param>
+                <param name="height">8</param>
                 <param name="colordiffuse">main_fg_30</param>
                 <param name="visible">![$PARAM[major]]</param>
             </include>
@@ -52,7 +51,7 @@
     <include name="DialogSlider_RulerStep_Tick">
         <control type="image">
             <centerleft>50%</centerleft>
-            <bottom>20</bottom>
+            <bottom>16</bottom>
             <width>2</width>
             <height>$PARAM[height]</height>
             <texture colordiffuse="$PARAM[colordiffuse]">common/white.png</texture>
@@ -63,7 +62,7 @@
     <!-- The major tick and its label where the scale has a major tick at this step. The origin label is brighter -->
     <include name="DialogSlider_RulerStep_Major">
         <include content="DialogSlider_RulerStep_Tick">
-            <param name="height">20</param>
+            <param name="height">16</param>
             <param name="colordiffuse">main_fg_50</param>
             <param name="visible">$PARAM[major]</param>
         </include>
@@ -82,7 +81,7 @@
     <include name="DialogSlider_RulerStep_Label">
         <control type="label">
             <centerleft>50%</centerleft>
-            <bottom>50</bottom>
+            <bottom>40</bottom>
             <width>100</width>
             <height>20</height>
             <align>center</align>
@@ -106,13 +105,13 @@
             <param name="texture">progress-right</param>
             <param name="visible">Integer.IsEqual($PARAM[index],$PARAM[upper]) + !Integer.IsEqual($PARAM[lower],$PARAM[upper])</param>
             <left>0</left>
-            <width>12</width>
+            <width>10</width>
         </include>
         <include content="DialogSlider_RulerStep_FillBar">
             <param name="texture">progress-left</param>
             <param name="visible">Integer.IsEqual($PARAM[index],$PARAM[lower]) + !Integer.IsEqual($PARAM[lower],$PARAM[upper])</param>
             <right>0</right>
-            <width>12</width>
+            <width>10</width>
         </include>
     </include>
 
@@ -122,7 +121,7 @@
         <control type="image">
             <nested />
             <centertop>50%</centertop>
-            <height>12</height>
+            <height>10</height>
             <include content="Texture_FocusStyle">
                 <param name="directory">progress</param>
                 <param name="texture">$PARAM[texture]</param>
@@ -139,15 +138,15 @@
             <control type="image">
                 <centerleft>50%</centerleft>
                 <centertop>50%</centertop>
-                <width>40</width>
-                <height>40</height>
+                <width>32</width>
+                <height>32</height>
                 <texture colordiffuse="main_fg_30">common/circle.png</texture>
             </control>
             <control type="image">
                 <centerleft>50%</centerleft>
                 <centertop>50%</centertop>
-                <width>28</width>
-                <height>28</height>
+                <width>22</width>
+                <height>22</height>
                 <texture colordiffuse="main_fg_100">common/circle.png</texture>
             </control>
         </control>
@@ -238,16 +237,16 @@
         <include content="DialogSlider_RulerStep"><param name="index">80</param><param name="minor">true</param><param name="labelled">true</param><param name="major">true</param><param name="front">$PARAM[front]</param></include>
     </include>
 
-    <!-- One layer of the ruler: a grouplist of the steps centred on the baseline, each group 140px wide and 9px after the last.
-         It starts 70px left of step 0 and is 860px wide so the groups at either end are not clipped, and 200px tall so the labels above and the nib below are not clipped -->
+    <!-- One layer of the ruler: a grouplist of the steps centred on the baseline, each group 140px wide and 7px after the last.
+         It starts 70px left of step 0 and is 700px wide so the groups at either end are not clipped, and 200px tall so the labels above and the nib below are not clipped -->
     <include name="DialogSlider_RulerLayer">
         <control type="grouplist">
             <left>-70</left>
             <centertop>50%</centertop>
-            <width>860</width>
+            <width>700</width>
             <height>200</height>
             <orientation>horizontal</orientation>
-            <itemgap>-131</itemgap>
+            <itemgap>-133</itemgap>
             <scrolltime>0</scrolltime>
             <visible>$PARAM[visible]</visible>
             <include content="DialogSlider_RulerSteps">
@@ -308,12 +307,12 @@
         </control>
     </include>
 
-    <!-- The ruler's area under the spotlight, as wide as the OSD settings list. Nest the frame, labels, lists and the focusable control -->
+    <!-- The ruler's area above the spotlight, where the lists sit. Nest the frame, labels, lists and the focusable control -->
     <include name="DialogSlider_RulerGroup">
         <control type="group">
             <right>view_pad</right>
-            <width>720</width>
-            <bottom>180</bottom>
+            <width>560</width>
+            <bottom>330</bottom>
             <height>200</height>
             <nested />
         </control>
@@ -329,12 +328,12 @@
 
             <!-- Kodi's slider takes left and right. For the known scales its nib is faded out (it stays focusable) and the ruler list draws the value.
                  Other scales show only its nib, matching the ruler nib, on the ruler baseline. The hidden bar uses the nib texture so Kodi draws the nib at the control height,
-                 and the 20px overhang each side lets the nib centre reach both end ticks -->
+                 and the 16px overhang each side lets the nib centre reach both end ticks -->
             <control type="slider" id="11">
-                <left>-20</left>
-                <right>-20</right>
+                <left>-16</left>
+                <right>-16</right>
                 <centertop>50%</centertop>
-                <height>40</height>
+                <height>32</height>
                 <texturesliderbar colordiffuse="00ffffff">slider/slider_nib_ring.png</texturesliderbar>
                 <textureslidernib colordiffuse="main_fg_100">slider/slider_nib_ring.png</textureslidernib>
                 <textureslidernibfocus colordiffuse="main_fg_100">slider/slider_nib_ring.png</textureslidernibfocus>

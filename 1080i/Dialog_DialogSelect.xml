@@ -90,10 +90,18 @@
                 <include content="OSD_Stream_ListSlide">
                     <param name="id">3</param>
                     <param name="condition">Control.IsVisible(3)</param>
+                    <param name="rows_4">320</param>
+                    <param name="rows_3">240</param>
+                    <param name="rows_2">160</param>
+                    <param name="rows_1">80</param>
                 </include>
                 <include content="OSD_Stream_ListSlide">
                     <param name="id">6</param>
                     <param name="condition">Control.IsVisible(6)</param>
+                    <param name="rows_4">320</param>
+                    <param name="rows_3">240</param>
+                    <param name="rows_2">160</param>
+                    <param name="rows_1">80</param>
                 </include>
                 <include content="DialogSelect_OSD_List">
                     <param name="id">3</param>
@@ -128,8 +136,8 @@
                 <param name="detailed">$PARAM[detailed]</param>
                 <param name="fg">main_fg</param>
                 <right>-40</right>
-                <width>osd_streamrow_w</width>
-                <top>180</top>
+                <width>osd_selectrow_w</width>
+                <top>320</top>
                 <height>400</height>
                 <pagecontrol>$PARAM[scrollbar]</pagecontrol>
                 <onright>$PARAM[scrollbar]</onright>
@@ -138,8 +146,8 @@
             </include>
             <include content="DialogSettings_OSD_Scrollbar">
                 <param name="id">$PARAM[scrollbar]</param>
-                <top>180</top>
-                <bottom>500</bottom>
+                <top>320</top>
+                <bottom>360</bottom>
                 <centerright>-60</centerright>
                 <visible>Control.IsVisible($PARAM[id])</visible>
                 <onleft>$PARAM[id]</onleft>
@@ -151,7 +159,7 @@
         <control type="group">
             <right>780</right>
             <width>280</width>
-            <top>180</top>
+            <top>320</top>
             <height>400</height>
             <include content="Dialog_OSD_ActionMenu">
                 <param name="stretch">200</param>

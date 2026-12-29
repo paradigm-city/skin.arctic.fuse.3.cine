@@ -187,8 +187,8 @@
             <include>DialogSubtitles_OSD_Heading</include>
             <include>DialogSubtitles_OSD_List</include>
             <include content="DialogSettings_OSD_Scrollbar">
-                <top>180</top>
-                <bottom>500</bottom>
+                <top>320</top>
+                <bottom>360</bottom>
                 <centerright>-60</centerright>
                 <onleft>120</onleft>
             </include>
@@ -209,7 +209,7 @@
     <include name="DialogSubtitles_OSD_Heading">
         <control type="label">
             <include>DialogSubtitles_OSD_ListSlide</include>
-            <top>120</top>
+            <top>260</top>
             <height>40</height>
             <align>right</align>
             <font>font_hint_bold</font>
@@ -233,7 +233,7 @@
             <include>DialogSubtitles_OSD_ListSlide</include>
             <right>-40</right>
             <width>1420</width>
-            <top>180</top>
+            <top>320</top>
             <height>400</height>
             <pagecontrol>61</pagecontrol>
             <onup>noop</onup>
@@ -248,7 +248,7 @@
         <control type="group">
             <left>-40</left>
             <width>400</width>
-            <top>180</top>
+            <top>320</top>
             <height>400</height>
             <include content="Dialog_OSD_ActionMenu">
                 <param name="stretch">320</param>

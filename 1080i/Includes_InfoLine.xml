@@ -23,7 +23,7 @@
                 <param name="label"></param>
                 <param name="pill">Info_Line_VideoQuality_HDRType</param>
                 <param name="flag">flags/$VAR[Color_Directory]/$INFO[$PARAM[source].HdrType,hdr/,.png]</param>
-                <param name="flag_width">80</param>
+                <param name="flag_width">64</param>
             </include>
             <include content="Info_Line_Badge">
                 <param name="visible">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoTags.EnableVideoAspect)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoTags.EnableVideoAspect)]] + [!String.IsEmpty($PARAM[source].VideoAspect)]</param>
@@ -54,7 +54,7 @@
                 <param name="label"></param>
                 <param name="pill">Info_Line_AudioChannels_Resolution</param>
                 <param name="flag">flags/$VAR[Color_Directory]/$INFO[$PARAM[source].AudioChannels,channels/,.png]</param>
-                <param name="flag_width">98</param>
+                <param name="flag_width">78</param>
             </include>
             <include content="Info_Line_Badge">
                 <param name="visible">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoTags.EnableAudioCodec)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoTags.EnableAudioCodec)]] + [!String.IsEmpty($PARAM[source].AudioCodec)]</param>

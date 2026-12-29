@@ -8,6 +8,8 @@
     <fontset id="Condensed" unicode="false">
         <include content="Font_Default">
             <param name="font_bold">RobotoCondensed-Bold.ttf</param>
+            <param name="font_bold_lines">RobotoCondensed-Bold-Lines.ttf</param>
+            <param name="font_bold_lines_tiny">RobotoCondensed-Bold-Lines-Tiny.ttf</param>
             <param name="font_regular">RobotoCondensed-Regular.ttf</param>
             <param name="font_light">RobotoCondensed-Light.ttf</param>
         </include>

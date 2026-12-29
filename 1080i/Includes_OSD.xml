@@ -382,6 +382,8 @@
                 <param name="windowopen_condition">!$EXP[Exp_OSD_SpotlightBelow]</param>
             </include>
             <animation effect="fade" start="100" end="0" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,0)">Conditional</animation>
+            <!-- The ruler takes the list's place while a slider is open -->
+            <animation effect="fade" start="100" end="0" time="150" condition="$EXP[Exp_OSD_SliderVisible]">Conditional</animation>
 
             <control type="group">
                 <include content="OSD_Stream_ListSlide">
@@ -389,6 +391,7 @@
                 </include>
                 <include content="DialogSettings_OSD_Heading">
                     <param name="list">$PARAM[id]</param>
+                    <param name="top">350</param>
                 </include>
             </control>
 
@@ -404,10 +407,10 @@
                 <param name="offset_y">0</param>
                 <param name="misc">$PARAM[enabled]</param>
                 <param name="preloaditems">0</param>
-                <right>-40</right>
+                <right>-32</right>
                 <width>osd_streamrow_w</width>
-                <top>180</top>
-                <height>400</height>
+                <top>400</top>
+                <height>320</height>
                 <pagecontrol>$PARAM[scrollbar]</pagecontrol>
                 <ondown>$PARAM[buttonid]</ondown>
                 <onup>noop</onup>
@@ -421,9 +424,9 @@
 
             <include content="DialogSettings_OSD_Scrollbar">
                 <param name="id">$PARAM[scrollbar]</param>
-                <top>180</top>
-                <bottom>500</bottom>
-                <centerright>-60</centerright>
+                <top>400</top>
+                <bottom>360</bottom>
+                <centerright>-52</centerright>
             </include>
         </definition>
     </include>
@@ -447,14 +450,18 @@
         </definition>
     </include>
 
-    <!-- Short lists sit one 80px row lower for each row under five, so they end just above the spotlight -->
+    <!-- Short lists sit one row (64px stream rows, or the heights passed) lower for each row under five, so they end just above the spotlight -->
     <include name="OSD_Stream_ListSlide">
         <param name="condition">true</param>
+        <param name="rows_4">256</param>
+        <param name="rows_3">192</param>
+        <param name="rows_2">128</param>
+        <param name="rows_1">64</param>
         <definition>
-            <animation effect="slide" end="0,320" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,1)">Conditional</animation>
-            <animation effect="slide" end="0,240" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,2)">Conditional</animation>
-            <animation effect="slide" end="0,160" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,3)">Conditional</animation>
-            <animation effect="slide" end="0,80" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,4)">Conditional</animation>
+            <animation effect="slide" end="0,$PARAM[rows_4]" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,1)">Conditional</animation>
+            <animation effect="slide" end="0,$PARAM[rows_3]" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,2)">Conditional</animation>
+            <animation effect="slide" end="0,$PARAM[rows_2]" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,3)">Conditional</animation>
+            <animation effect="slide" end="0,$PARAM[rows_1]" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,4)">Conditional</animation>
         </definition>
     </include>
 
