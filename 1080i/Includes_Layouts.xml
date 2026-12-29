@@ -2863,7 +2863,10 @@
 
                 <include content="Object_Control" condition="$PARAM[selected]">
                     <param name="control">image</param>
-                    <include>Texture_Menu_Highlight_H</include>
+                    <!-- The texture is 80 tall. Only its ends are kept, so it scales to the 64 tall row instead of its corners overlapping -->
+                    <include content="Texture_Menu_Highlight_H">
+                        <param name="border">40,0,40,0</param>
+                    </include>
                 </include>
 
                 <!-- Stream rows show a radio circle and flag. Custom rows put their icon in the radio's place -->
