@@ -2480,12 +2480,7 @@ msgstr ""
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31647"
-msgid "This category contains the settings for viewtypes, indicators, navigation and Live TV."
-msgstr ""
-
-#: /1080i/SkinSettings.xml
-msgctxt "#31648"
-msgid "This category contains the settings for widget behaviour and the information dialog widgets and buttons."
+msgid "This category contains the settings for viewtypes, indicators, navigation, Live TV, widgets and the information dialog widgets and buttons."
 msgstr ""
 
 #: /1080i/SkinSettings.xml
@@ -3877,4 +3872,24 @@ msgstr ""
 #: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31969"
 msgid "Programmes show as blocks sized to their airtime."
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31970"
+msgid "Divided"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31971"
+msgid "Echo"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31972"
+msgid "Plinth"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31973"
+msgid "Plain"
 msgstr ""
