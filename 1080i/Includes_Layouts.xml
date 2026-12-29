@@ -2825,11 +2825,11 @@
             <control type="label">
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
                 <!-- Rows without a detail line centre their title -->
-                <animation effect="slide" end="0,12" condition="[!String.IsEmpty(ListItem.Property(slider)) + String.IsEmpty(ListItem.Property(detail))] | [String.IsEmpty(ListItem.Property(slider)) + !$EXP[Exp_StreamRow_IsProcess] + String.IsEmpty(ListItem.Label2)]">Conditional</animation>
+                <animation effect="slide" end="0,15" condition="[!String.IsEmpty(ListItem.Property(slider)) + String.IsEmpty(ListItem.Property(detail))] | [String.IsEmpty(ListItem.Property(slider)) + !$EXP[Exp_StreamRow_IsProcess] + String.IsEmpty(ListItem.Label2)]">Conditional</animation>
                 <left>$PARAM[left]</left>
                 <right>0</right>
-                <top>7</top>
-                <height>26</height>
+                <top>10</top>
+                <height>30</height>
                 <aligny>center</aligny>
                 <font>font_main_bold</font>
                 <textcolor>main_fg_100</textcolor>
@@ -2840,8 +2840,8 @@
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
                 <left>$PARAM[left]</left>
                 <right>0</right>
-                <top>33</top>
-                <height>24</height>
+                <top>40</top>
+                <height>30</height>
                 <aligny>center</aligny>
                 <font>font_tiny</font>
                 <textcolor>main_fg_70</textcolor>
@@ -2863,10 +2863,7 @@
 
                 <include content="Object_Control" condition="$PARAM[selected]">
                     <param name="control">image</param>
-                    <!-- The texture is 80 tall. Only its ends are kept, so it scales to the 64 tall row instead of its corners overlapping -->
-                    <include content="Texture_Menu_Highlight_H">
-                        <param name="border">40,0,40,0</param>
-                    </include>
+                    <include>Texture_Menu_Highlight_H</include>
                 </include>
 
                 <!-- Stream rows show a radio circle and flag. Custom rows put their icon in the radio's place -->

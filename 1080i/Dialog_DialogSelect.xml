@@ -90,18 +90,10 @@
                 <include content="OSD_Stream_ListSlide">
                     <param name="id">3</param>
                     <param name="condition">Control.IsVisible(3)</param>
-                    <param name="rows_4">320</param>
-                    <param name="rows_3">240</param>
-                    <param name="rows_2">160</param>
-                    <param name="rows_1">80</param>
                 </include>
                 <include content="OSD_Stream_ListSlide">
                     <param name="id">6</param>
                     <param name="condition">Control.IsVisible(6)</param>
-                    <param name="rows_4">320</param>
-                    <param name="rows_3">240</param>
-                    <param name="rows_2">160</param>
-                    <param name="rows_1">80</param>
                 </include>
                 <include content="DialogSelect_OSD_List">
                     <param name="id">3</param>

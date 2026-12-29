@@ -148,7 +148,7 @@
 
     <!-- OSD Stream Rows -->
     <constant name="osd_streamrow_w">680</constant>
-    <constant name="osd_streamrow_h">64</constant>
+    <constant name="osd_streamrow_h">80</constant>
     <constant name="osd_selectrow_w">800</constant>
 
     <!-- Background Fadetime -->
