@@ -294,6 +294,22 @@
                 }
             ]
         },
+        "home_cycle_hubs": {
+            "label": "$LOCALIZE[31957]",
+            "control": "radiobutton",
+            "group": "home_menu",
+            "description": "$LOCALIZE[31958]",
+            "selected": "!Skin.HasSetting(HomeSwitcher.DisableCycleHubs)",
+            "visible": "Skin.HasSetting(HomeSwitcher.Vertical)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(HomeSwitcher.DisableCycleHubs)"
+                }
+            ],
+            "tags": [
+                "$LOCALIZE[31174]"
+            ]
+        },
         "home_style": {
             "label": "$LOCALIZE[736]",
             "control": "button",
@@ -724,7 +740,7 @@
             "description": "$LOCALIZE[31670]",
             "onclick": [
                 {
-                    "action": "runscript(script.skinvariables,action=buildviews,selector=window,configure)"
+                    "action": "runscript(script.skinvariables,action=buildviews,selector=window,groups=list,configure)"
                 }
             ]
         },
