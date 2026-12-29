@@ -3487,10 +3487,6 @@ msgctxt "#31880"
 msgid "Adjust"
 msgstr ""
 
-msgctxt "#31881"
-msgid "Select whether the item details are shown as flags with text, as pills with text, or as pills."
-msgstr ""
-
 msgctxt "#31882"
 msgid "Pill"
 msgstr ""
@@ -4002,4 +3998,24 @@ msgstr ""
 #: /1080i/Includes_DialogInfo.xml
 msgctxt "#31995"
 msgid "Sync"
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31996"
+msgid "Subline"
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31997"
+msgid "Select the detail shown below the title in detailed text labels for movies: director or genre."
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31998"
+msgid "Select the detail shown below the title in detailed text labels for TV shows: episodes or genre."
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31999"
+msgid "Select the detail shown below the title in detailed text labels for seasons: episodes or genre."
 msgstr ""
