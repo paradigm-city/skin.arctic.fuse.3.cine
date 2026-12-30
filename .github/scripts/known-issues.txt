@@ -1,0 +1,39 @@
+# Problems check_skin.py knows about. They are counted, but do not fail the run.
+# One key per line, as printed in [brackets] by the check. List them with --known.
+# Remove a line once the problem is fixed.
+
+# Optional image packs the user picks in the skin settings. Kodi offers to install them.
+addon:not-required:resource.images.arctic.waves
+addon:not-required:resource.images.moviecountryicons.maps
+addon:not-required:resource.images.studios.white
+addon:not-required:resource.images.weatherfanart.multi
+
+# Cine: Furniture_Header uses a font that is not defined
+ref:font:font_header
+
+# Upstream, in main (before the merge)
+po:language/resource.language.ar_sa/strings.po
+dup:string:ar_sa:31144
+ref:colour:panel_bg_100
+ref:colour:red
+ref:expression:Exp_IsPersonInfo
+ref:expression:Exp_PlainBackgroundWindows_Next
+ref:expression:Exp_PlainBackgroundWindows_Prev
+ref:include:DialogPlotFake
+ref:include:Hub_Disabled_Onload
+ref:include:View_Furniture_Scrollbar_V
+texture:common/menumain.png
+texture:flags/sets-inverted.png
+texture:special://skin/extras/backgrounds/blur/blur_blur.jpg
+texture:special://skin/extras/backgrounds/blur/purle_blur.jpg
+
+# Upstream, in main and in 3.8.0. The image is only compared with an old setting, never shown.
+texture:special://skin/extras/backgrounds/pink_blur.jpg
+
+# Upstream, in 3.8.0
+po:language/resource.language.uk_ua/strings.po
+dup:string:hu_hu:31144
+
+# 3.8.0: upstream draws the seek bar with fewer parts. The remaining ones have cine's height.
+# Remove this line when the sizes are recorded again after the merge.
+geometry:1080i/Includes_OSD.xml:OSD_Progress_BarControls:<height>10
