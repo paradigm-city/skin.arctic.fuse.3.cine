@@ -2785,6 +2785,11 @@ msgid "When enabled, widgets with a limited number of items end with a Show more
 msgstr ""
 
 #: /1080i/Includes_SkinSettings.xml
+msgctxt "#31683"
+msgid "Show the option to customise the focused widget in the context menu."
+msgstr ""
+
+#: /1080i/Includes_SkinSettings.xml
 msgctxt "#31684"
 msgid "Cycle through the extra fanart of the focused item in the background."
 msgstr ""
@@ -3659,6 +3664,11 @@ msgstr ""
 #: /1080i/Dialog_DialogSubtitles.xml
 msgctxt "#31885"
 msgid "Change service"
+msgstr ""
+
+#: /1080i/Dialog_DialogProcessInfo.xml
+msgctxt "#31886"
+msgid "Audio decoder"
 msgstr ""
 
 #: /1080i/Includes_Weather_Trend_UV.xml
