@@ -3460,7 +3460,7 @@
                 <top>$PARAM[top]</top>
                 <height>$PARAM[height]</height>
                 <aligny>center</aligny>
-                <font>font_main</font>
+                <font>font_mini</font>
                 <textcolor>main_fg_100</textcolor>
                 <label>$VAR[Label_StreamRow_Title]</label>
                 <visible>$PARAM[visible]</visible>
@@ -3543,7 +3543,7 @@
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
                         <align>right</align>
                         <aligny>center</aligny>
-                        <font>font_main</font>
+                        <font>font_mini</font>
                         <textcolor>main_fg_100</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>!$EXP[Exp_StreamRow_IsStream]</visible>
