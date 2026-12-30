@@ -12,7 +12,9 @@ Checks:
   addon           addon.xml fields and assets, GUI version, add-ons used but not required
   id              upstream's skin id left in after a merge
   ref             undefined variables, expressions, includes, constants, fonts, colours and strings
+                  (files in 1080i/v22/ and v23/ are only loaded by those Kodi versions, so they do not count for Kodi 21)
   dup             two definitions with the same name in one file
+  kodi            features the regular files must not use because Kodi 21 does not have them
   texture         images that are in neither media/, Textures.xbt nor the skin folder
   font            missing font files, and characters the Condensed font lacks but the default font has
   geometry        cine sizes and positions that were changed or lost (compared with cine-geometry.json)
@@ -41,6 +43,7 @@ GEOMETRY = HERE / 'cine-geometry.json'
 SKIN_ID = 'skin.arctic.fuse.3.cine'
 GUI_VERSION = '5.17.0'  # Kodi 21 Omega. Newer versions make Kodi 21 refuse the skin.
 UPSTREAM = 'upstream/omega'
+NEWER_KODI = re.compile(r'1080i/v\d+/')
 
 # Includes in files that script.skinvariables generates on the user's machine (git-ignored).
 GENERATED_INCLUDES = ('skinvariables-', 'script-skinvariables', 'skinshortcuts')
@@ -217,12 +220,12 @@ class Checker:
 
     def check_references(self):
         kinds = {'variable': 'variable', 'expression': 'expression', 'include': 'include', 'constant': 'constant'}
-        defined = defaultdict(set)
+        defined, newer = defaultdict(set), defaultdict(set)
         for f, root in self.skin.items():
             local = Counter()
             for el in root.iter():
                 if el.tag in kinds and el.get('name'):
-                    defined[kinds[el.tag]].add(el.get('name'))
+                    (newer if NEWER_KODI.match(f) else defined)[kinds[el.tag]].add(el.get('name'))
                     if not el.get('condition') and '$' not in el.get('name'):
                         local[el.tag, el.get('name')] += 1
                 elif el.tag == 'font' and el.find('name') is not None:
@@ -251,10 +254,13 @@ class Checker:
                 return  # put together at runtime
             if kind == 'include' and name.startswith(GENERATED_INCLUDES):
                 return
-            if name not in defined[kind]:
-                self.add(f'ref:{kind}:{name}', f, f'Undefined {kind} "{name}"')
+            if name not in defined[kind] and not (NEWER_KODI.match(f) and name in newer[kind]):
+                self.add(f'ref:{kind}:{name}', f, f'Undefined {kind} "{name}"'
+                         + (' (only defined for a newer Kodi)' if name in newer[kind] else ''))
 
         for f, root in self.skin.items():
+            if any('$MAP[' in (el.text or '') for el in root.iter()) and not NEWER_KODI.match(f):
+                self.add(f'kodi:map:{f}', f, '$MAP[...] needs Kodi 22')
             for el in root.iter():
                 text = (el.text or '').strip()
                 for value in [text, *el.attrib.values()]:
@@ -265,7 +271,11 @@ class Checker:
                         ref('string', name, f)
                     for name in re.findall(r'\[COLOR=([a-z]\w*)\]', value):
                         ref('colour', name, f)
-                if el.tag == 'include' and el.get('name') is None:
+                if el.tag == 'include' and el.get('file'):
+                    name = el.get('file')
+                    if f'1080i/{name}' not in self.tree.names and not name.startswith(GENERATED_INCLUDES):
+                        self.add(f'ref:file:{name}', f, f'Included file {name} does not exist')
+                elif el.tag == 'include' and el.get('name') is None:
                     ref('include', el.get('content') or text, f)
                 elif el.tag in POSITION_TAGS and re.fullmatch(r'-?[A-Za-z_]\w*', text) and text != 'auto':
                     ref('constant', text, f)

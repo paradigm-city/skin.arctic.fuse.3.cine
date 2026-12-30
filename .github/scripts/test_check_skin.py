@@ -3,6 +3,7 @@
 
 Usage: python .github/scripts/test_check_skin.py
 """
+import os
 import re
 import subprocess
 import sys
@@ -23,7 +24,7 @@ class Defects(unittest.TestCase):
         tree = cs.Tree.__new__(cs.Tree)
         tree.root, tree.ref, tree.names, tree.data = BASE.root, None, BASE.names - set(remove), dict(BASE.data)
         for name, edit in (change or {}).items():
-            before = BASE.read(name)
+            before = BASE.read(name) if name in BASE.names else None
             tree.data[name] = edit(before) if callable(edit) else edit
             self.assertNotEqual(tree.data[name], before, f'the test did not change {name}')
             tree.names = tree.names | {name}
@@ -61,10 +62,25 @@ class Defects(unittest.TestCase):
         for xml, key in (('<label>$VAR[Nope]</label>', 'variable:Nope'), ('<visible>$EXP[Nope]</visible>', 'expression:Nope'),
                          ('<include>Nope</include>', 'include:Nope'), ('<include content="Nope" />', 'include:Nope'),
                          ('<width>nope_w</width>', 'constant:nope_w'), ('<font>font_nope</font>', 'font:font_nope'),
-                         ('<textcolor>nope_100</textcolor>', 'colour:nope_100'), ('<label>31997</label>', 'string:31997'),
-                         ('<label>$LOCALIZE[31997]</label>', 'string:31997')):
+                         ('<textcolor>nope_100</textcolor>', 'colour:nope_100'), ('<include file="nope.xml" />', 'file:nope.xml')):
             with self.subTest(xml):
                 self.assertEqual(self.insert(xml), {f'ref:{key}'})
+
+    def test_undefined_string(self):
+        f = 'language/resource.language.en_gb/strings.po'
+        for label in (b'31001', b'$LOCALIZE[31001]'):
+            with self.subTest(label):
+                self.assertIn('ref:string:31001', self.found({
+                    f: lambda b: b.replace(b'"#31001"', b'"#30001"'),
+                    '1080i/Home.xml': lambda b: b.replace(b'</window>', b'<label>' + label + b'</label></window>')}))
+
+    def test_newer_kodi(self):
+        self.assertEqual(self.insert('<label>$MAP[Any,ListItem.MPAA]</label>'), {'kodi:map:1080i/Home.xml'})
+        newer = {'1080i/v22/Test.xml': b'<includes><variable name="New"><value>$MAP[Any,ListItem.MPAA]</value></variable>'
+                                       b'<variable name="Other"><value>$VAR[New]</value></variable></includes>'}
+        self.assertEqual(self.found(newer), set())
+        self.assertEqual(self.found({**newer, '1080i/Home.xml': lambda b: b.replace(b'</window>', b'<a>$VAR[New]</a></window>')}),
+                         {'ref:variable:New'})
 
     def test_runtime_names_are_ignored(self):
         self.assertEqual(self.insert('<include>skinvariables-x</include><include>$PARAM[x]</include><width>auto</width>'
@@ -113,7 +129,9 @@ def main():
         unittest.main()
     # Without arguments: spread the tests over a few processes
     names = [f'Defects.{n}' for n in unittest.TestLoader().getTestCaseNames(Defects)]
-    parts = [subprocess.Popen([sys.executable, __file__, *names[i::4]], stderr=subprocess.PIPE, text=True) for i in range(4)]
+    count = max(2, (os.cpu_count() or 4) // 2)
+    parts = [subprocess.Popen([sys.executable, __file__, *names[i::count]], stderr=subprocess.PIPE, text=True)
+             for i in range(count)]
     reports = [p.communicate()[1] for p in parts]
     failed = [r for p, r in zip(parts, reports) if p.returncode]
     print(*failed, sep='\n')
