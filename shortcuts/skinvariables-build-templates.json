@@ -13,7 +13,12 @@
         "skin_font": "{skin_font}"
     },
     "actions": [
-        "route=run_executebuiltin=special://skin/shortcuts/skinvariables-migrate.json&use_rules=True",
-        "route=action=buildtemplate&background=true&lastbuildtime={skinstring_lastbuildtime}&homename={skinstring_homename}&homeicons={label_homeicons}&language={system_language}&font={skin_font}"
+        {
+            "rules": ["{label_homeicons}!=", "{system_language}!="],
+            "value": [
+                "route=run_executebuiltin=special://skin/shortcuts/skinvariables-migrate.json&use_rules=True",
+                "route=action=buildtemplate&background=true&lastbuildtime={skinstring_lastbuildtime}&homename={skinstring_homename}&homeicons={label_homeicons}&language={system_language}&font={skin_font}"
+            ]
+        }
     ]
 }
