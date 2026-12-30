@@ -25,20 +25,30 @@
     </include>
 
     <include name="Animation_OSD_HideForInfoDialog">
-        <visible>!Window.IsActive(1193)</visible>
+        <visible>!$EXP[Exp_OSD_InfoLoading]</visible>
         <visible>!$EXP[Exp_InfoDialogs]</visible>
-        <include content="Animation_Zoom_Out">
+        <include content="Animation_Fade_Out">
             <param name="type">Hidden</param>
         </include>
-        <include content="Animation_Zoom_In">
+        <include content="Animation_Fade_In">
             <param name="type">Visible</param>
             <param name="delay">200</param>
+            <param name="time">300</param>
         </include>
     </include>
 
     <!-- Slide Expansions for Seekbar -->
     <include name="Animation_OSD_Seekbar_Slide">
         <animation effect="slide" start="0" end="0,80" time="300" tween="sine" easing="inout" condition="![Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | $EXP[Exp_OSD_HideControls]]">Conditional</animation>
+        <!-- When the OSD controls replace the info overlay, the seekbar rises a further 70px to move in tandem with notifications and volume (see Furniture_Reposition).
+             Otherwise it stays in place and fades with its parent. The Hidden animation only holds it while its parent fades out -->
+        <visible>!Window.IsActive(1152)</visible>
+        <animation type="Visible" reversible="false" condition="Window.IsVisible(videoosd)">
+            <effect type="slide" start="0,70" end="0" time="300" tween="sine" easing="inout"/>
+        </animation>
+        <animation type="Hidden" reversible="false">
+            <effect type="fade" start="100" end="100" time="300"/>
+        </animation>
     </include>
     <include name="Animation_OSD_MusicArtwork_Slide">
         <animation effect="slide" start="0" end="0,160" time="300" tween="sine" easing="inout" condition="![Window.IsVisible(DialogSeekBar.xml)]">Conditional</animation>
@@ -53,6 +63,38 @@
     <!-- ==== -->
     <!-- Busy -->
     <!-- ==== -->
+    <!-- Slides the splash and login logo and selector up by the Startup.Offset setting on a 20px grid. Blank is no offset -->
+    <include name="Animation_StartUp_Offset">
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-320</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-300</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-280</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-260</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-240</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-220</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-200</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-180</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-160</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-140</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-120</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-100</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-80</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-60</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-40</param></include>
+        <include content="Animation_StartUp_Offset_Step"><param name="offset">-20</param></include>
+    </include>
+    <include name="Animation_StartUp_Offset_Step">
+        <definition>
+            <include content="Animation_StartUp_Offset_Slide" condition="Skin.String(Startup.Offset,$PARAM[offset])">
+                <param name="offset">$PARAM[offset]</param>
+            </include>
+        </definition>
+    </include>
+    <include name="Animation_StartUp_Offset_Slide">
+        <definition>
+            <animation effect="slide" start="0,0" end="0,$PARAM[offset]" time="0" condition="true">Conditional</animation>
+        </definition>
+    </include>
+
     <include name="Animation_Busy_Fade">
         <param name="end">20</param>
         <definition>
@@ -252,8 +294,6 @@
     </include>
 
     <include name="Animation_View_WindowChange">
-        <param name="windowopen_condition">!$EXP[Exp_PlainBackgroundWindows_Prev]</param>
-        <param name="windowclose_condition">!$EXP[Exp_PlainBackgroundWindows_Next]</param>
         <definition>
             <visible>!$EXP[Exp_InfoDialogs]</visible>
             <include content="Animation_Zoom_In">
@@ -314,23 +354,30 @@
 
 
     <include name="Animation_FadeIn">
-        <include content="Animation_Fade_In">
-            <param name="type">Visible</param>
-        </include>
-        <include content="Animation_Fade_In">
-            <param name="type">WindowOpen</param>
-        </include>
+        <param name="windowopen_condition">true</param>
+        <definition>
+            <include content="Animation_Fade_In">
+                <param name="type">Visible</param>
+            </include>
+            <include content="Animation_Fade_In">
+                <param name="type">WindowOpen</param>
+                <param name="condition">$PARAM[windowopen_condition]</param>
+            </include>
+        </definition>
     </include>
 
     <include name="Animation_FadeIn_Delay">
-        <include content="Animation_Fade_In">
-            <param name="type">Visible</param>
-            <param name="delay">400</param>
-        </include>
-        <include content="Animation_Fade_In">
-            <param name="type">WindowOpen</param>
-            <param name="delay">400</param>
-        </include>
+        <param name="delay">400</param>
+        <definition>
+            <include content="Animation_Fade_In">
+                <param name="type">Visible</param>
+                <param name="delay">$PARAM[delay]</param>
+            </include>
+            <include content="Animation_Fade_In">
+                <param name="type">WindowOpen</param>
+                <param name="delay">$PARAM[delay]</param>
+            </include>
+        </definition>
     </include>
 
     <include name="Animation_FadeOut">
@@ -342,13 +389,25 @@
         </include>
     </include>
 
+    <!-- conditional_show and conditional_hide: conditions that show and hide a dialog drawn inside a window with the same animations,
+         for dialogs that stay in place rather than using a visible condition -->
     <include name="Animation_BounceIn_Dialog">
         <param name="visible_delay">200</param>
         <param name="visible_condition">true</param>
         <param name="windowopen_delay">200</param>
         <param name="windowopen_condition">true</param>
+        <param name="conditional_show">false</param>
+        <param name="conditional_hide">false</param>
         <param name="posy">-80</param>
         <definition>
+            <animation type="Conditional" reversible="false" condition="$PARAM[conditional_show]">
+                <effect type="fade" start="0" end="100" time="300" delay="$PARAM[visible_delay]"/>
+                <effect type="slide" start="0,$PARAM[posy]" end="0" center="auto" tween="back" easing="out" time="600" delay="$PARAM[visible_delay]"/>
+            </animation>
+            <include content="Animation_Zoom_Out">
+                <param name="condition">$PARAM[conditional_hide]</param>
+                <param name="amount">95</param>
+            </include>
             <animation type="Visible" reversible="false" condition="$PARAM[visible_condition]">
                 <effect type="fade" start="0" end="100" time="300" delay="$PARAM[visible_delay]"/>
                 <effect type="slide" start="0,$PARAM[posy]" end="0" center="auto" tween="back" easing="out" time="600" delay="$PARAM[visible_delay]"/>
@@ -365,6 +424,25 @@
                 <param name="type">WindowClose</param>
                 <param name="amount">95</param>
             </include>
+        </definition>
+    </include>
+
+    <!-- Dialog stretch: a dialog switches between two views of different sizes by stretching one into the other -->
+    <!-- Timeline (450): stretch 0-300, views swap at 300, new view content fades in 300-450 -->
+    <!-- The padding effect makes every animation span the whole timeline, so reversing mirrors it exactly -->
+    <!-- Delayed times must be above zero: Kodi treats a zero length delayed effect as already finished -->
+    <include name="Animation_DialogStretch">
+        <param name="condition">false</param>
+        <param name="effect">fade</param>
+        <param name="start">100</param>
+        <param name="end">0</param>
+        <param name="delay">0</param>
+        <param name="time">300</param>
+        <definition>
+            <animation type="Conditional" reversible="true" condition="$PARAM[condition]">
+                <effect type="fade" start="100" end="100" time="450" />
+                <effect type="$PARAM[effect]" start="$PARAM[start]" end="$PARAM[end]" center="auto" tween="cubic" easing="inout" delay="$PARAM[delay]" time="$PARAM[time]" />
+            </animation>
         </definition>
     </include>
 
@@ -386,12 +464,19 @@
         </definition>
     </include>
 
-    <include name="Animation_Overlay_FadeIn">
-        <param name="delay">0</param>
-        <definition>
-            <animation effect="fade" start="0" end="100" time="300" delay="$PARAM[delay]">WindowOpen</animation>
-            <animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
-        </definition>
+    <!-- Keeps a control above a short five row vertical list next to its first item: each missing item slides it one item height down -->
+    <include name="Animation_List_AlignBottom_Heading">
+        <animation effect="slide" start="0" end="0,$PARAM[item_h]" time="0" condition="Integer.IsLess(Container($PARAM[id]).NumItems,5)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,$PARAM[item_h]" time="0" condition="Integer.IsLess(Container($PARAM[id]).NumItems,4)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,$PARAM[item_h]" time="0" condition="Integer.IsLess(Container($PARAM[id]).NumItems,3)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,$PARAM[item_h]" time="0" condition="Integer.IsLess(Container($PARAM[id]).NumItems,2)">Conditional</animation>
+    </include>
+
+    <!-- Keeps a short five row vertical fixedlist, with focusposition and movement 2, against its bottom edge.
+         Kodi centres short lists on the focus position, so four items already end at the bottom, two or three end one row above it and one ends two rows above it -->
+    <include name="Animation_List_AlignBottom">
+        <animation effect="slide" start="0" end="0,$PARAM[item_h]" time="0" condition="Integer.IsLess(Container($PARAM[id]).NumItems,4)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,$PARAM[item_h]" time="0" condition="Integer.IsLess(Container($PARAM[id]).NumItems,2)">Conditional</animation>
     </include>
 
     <include name="Animation_Group_Bumper">
@@ -418,6 +503,73 @@
             <effect type="slide" end="0,20" time="60" tween="sine" />
             <effect type="slide" end="0,-20" time="180" tween="sine" delay="80" />
         </animation>
+    </include>
+
+    <!-- The overlay grows with the fill. Fade it to the same percentage so the
+         colour at each point stays fixed. At 100% the overlay needs no fade. -->
+    <include name="Animation_Progress_Opacity">
+        <include content="Animation_Progress_Opacity_Decade">
+            <param name="percent">$PARAM[percent]</param>
+            <param name="tens" />
+        </include>
+        <include content="Animation_Progress_Opacity_Decade">
+            <param name="percent">$PARAM[percent]</param>
+            <param name="tens">1</param>
+        </include>
+        <include content="Animation_Progress_Opacity_Decade">
+            <param name="percent">$PARAM[percent]</param>
+            <param name="tens">2</param>
+        </include>
+        <include content="Animation_Progress_Opacity_Decade">
+            <param name="percent">$PARAM[percent]</param>
+            <param name="tens">3</param>
+        </include>
+        <include content="Animation_Progress_Opacity_Decade">
+            <param name="percent">$PARAM[percent]</param>
+            <param name="tens">4</param>
+        </include>
+        <include content="Animation_Progress_Opacity_Decade">
+            <param name="percent">$PARAM[percent]</param>
+            <param name="tens">5</param>
+        </include>
+        <include content="Animation_Progress_Opacity_Decade">
+            <param name="percent">$PARAM[percent]</param>
+            <param name="tens">6</param>
+        </include>
+        <include content="Animation_Progress_Opacity_Decade">
+            <param name="percent">$PARAM[percent]</param>
+            <param name="tens">7</param>
+        </include>
+        <include content="Animation_Progress_Opacity_Decade">
+            <param name="percent">$PARAM[percent]</param>
+            <param name="tens">8</param>
+        </include>
+        <include content="Animation_Progress_Opacity_Decade">
+            <param name="percent">$PARAM[percent]</param>
+            <param name="tens">9</param>
+        </include>
+    </include>
+
+    <include name="Animation_Progress_Opacity_Decade">
+        <animation effect="fade" start="100" end="$PARAM[tens]0" time="0" condition="Integer.IsEqual($PARAM[percent],$PARAM[tens]0)">Conditional</animation>
+        <animation effect="fade" start="100" end="$PARAM[tens]1" time="0" condition="Integer.IsEqual($PARAM[percent],$PARAM[tens]1)">Conditional</animation>
+        <animation effect="fade" start="100" end="$PARAM[tens]2" time="0" condition="Integer.IsEqual($PARAM[percent],$PARAM[tens]2)">Conditional</animation>
+        <animation effect="fade" start="100" end="$PARAM[tens]3" time="0" condition="Integer.IsEqual($PARAM[percent],$PARAM[tens]3)">Conditional</animation>
+        <animation effect="fade" start="100" end="$PARAM[tens]4" time="0" condition="Integer.IsEqual($PARAM[percent],$PARAM[tens]4)">Conditional</animation>
+        <animation effect="fade" start="100" end="$PARAM[tens]5" time="0" condition="Integer.IsEqual($PARAM[percent],$PARAM[tens]5)">Conditional</animation>
+        <animation effect="fade" start="100" end="$PARAM[tens]6" time="0" condition="Integer.IsEqual($PARAM[percent],$PARAM[tens]6)">Conditional</animation>
+        <animation effect="fade" start="100" end="$PARAM[tens]7" time="0" condition="Integer.IsEqual($PARAM[percent],$PARAM[tens]7)">Conditional</animation>
+        <animation effect="fade" start="100" end="$PARAM[tens]8" time="0" condition="Integer.IsEqual($PARAM[percent],$PARAM[tens]8)">Conditional</animation>
+        <animation effect="fade" start="100" end="$PARAM[tens]9" time="0" condition="Integer.IsEqual($PARAM[percent],$PARAM[tens]9)">Conditional</animation>
+    </include>
+
+    <!-- Cover spines: hidden at once while the rows scroll, then faded in at rest (View_Cover_Scroll).
+         Neither runs at rest, so a newly created layout doesn't flash -->
+    <include name="Animation_Cover_Spine">
+        <definition>
+            <animation effect="fade" start="100" end="0" time="0" condition="Control.IsVisible($PARAM[id]1)">Conditional</animation>
+            <animation effect="fade" start="0" end="100" time="800" condition="Control.IsVisible($PARAM[id]2) + !Control.IsVisible($PARAM[id]1)" reversible="false">Conditional</animation>
+        </definition>
     </include>
 
 </includes>

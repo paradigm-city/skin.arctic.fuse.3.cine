@@ -163,11 +163,6 @@ msgctxt "#31030"
 msgid "Critics"
 msgstr "Eleştirmenler"
 
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31031"
-msgid "HDR type"
-msgstr "HDR türü"
-
 #: /1080i/DialogPVRChannelManager.xml
 msgctxt "#31032"
 msgid "Apply"
@@ -328,11 +323,6 @@ msgctxt "#31065"
 msgid "Creator"
 msgstr "Yapımcı"
 
-#: /1080i/Includes_Search.xml
-msgctxt "#31066"
-msgid "Discover"
-msgstr "Keşfet"
-
 #: /1080i/Includes_Labels.xml
 msgctxt "#31067"
 msgid "Cinematography"
@@ -384,16 +374,6 @@ msgctxt "#31077"
 msgid "More Information"
 msgstr "Daha Fazla Bilgi"
 
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31078"
-msgid "Use fake label textboxes"
-msgstr "Sahte etiket metin kutuları kullan"
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31079"
-msgid "improves performance on Omega"
-msgstr "Omega'da performansı artırır"
-
 #: /1080i/Dialog_DialogCustom.xml
 msgctxt "#31080"
 msgid "Button"
@@ -403,11 +383,6 @@ msgstr "Düğme"
 msgctxt "#31081"
 msgid "Others"
 msgstr "Diğerleri"
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31082"
-msgid "Ratings style"
-msgstr "Puan gösterim stili"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31083"
@@ -456,11 +431,6 @@ msgctxt "#31092"
 msgid "Detailed information"
 msgstr "Ayrıntılı bilgi"
 
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31093"
-msgid "Cycle extra fanart"
-msgstr "Ek fanart'ları döngüde göster"
-
 #: /1080i/SkinSettings.xml
 msgctxt "#31094"
 msgid "Mouse pointer size"
@@ -495,11 +465,6 @@ msgstr "Son yayın tarihi"
 msgctxt "#31100"
 msgid "Row Board"
 msgstr "Satır Tahta"
-
-#: /1080i/Includes_Views_Wall.xml
-msgctxt "#31101"
-msgid "Wall Board"
-msgstr "Duvar Tahta"
 
 #: /1080i/Includes_DialogInfo.xml
 msgctxt "#31102"
@@ -564,11 +529,6 @@ msgstr "Hub'lar"
 msgctxt "#31115"
 msgid "Australian summer"
 msgstr "Avustralya yazı"
-
-#: /1080i/SkinSettings.xml
-msgctxt "#31116"
-msgid "Winter frost"
-msgstr "Kış dondurucu"
 
 #: /1080i/DialogPlayerProcessInfo.xml
 msgctxt "#31117"
@@ -640,11 +600,6 @@ msgctxt "#31135"
 msgid "Page"
 msgstr "Sayfa"
 
-#: /1080i/SkinSettings.xml /1080i/Includes_Labels.xml
-msgctxt "#31137"
-msgid "Detailed"
-msgstr "Ayrıntılı"
-
 msgctxt "#31138"
 msgid "Aqua Classic"
 msgstr "Aqua Klasik"
@@ -693,11 +648,6 @@ msgctxt "#31158"
 msgid "Layout"
 msgstr "Düzen"
 
-#: /1080i/Custom_1120_VideoInfo_Details.xml
-msgctxt "#31159"
-msgid "Version"
-msgstr "Sürüm"
-
 msgctxt "#31160"
 msgid "REC"
 msgstr "REC"
@@ -721,11 +671,6 @@ msgstr "Geri"
 msgctxt "#31167"
 msgid "Logo"
 msgstr "Logo"
-
-#: /1080i/Includes_Views_List.xml
-msgctxt "#31168"
-msgid "List Square"
-msgstr "Kare Liste"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31169"
@@ -779,10 +724,6 @@ msgctxt "#31185"
 msgid "Autoscroll"
 msgstr "Otomatik kaydırma"
 
-msgctxt "#31186"
-msgid "Behaviour"
-msgstr "Davranış"
-
 msgctxt "#31187"
 msgid "Autoscroll time interval"
 msgstr "Otomatik kaydırma zaman aralığı"
@@ -799,11 +740,6 @@ msgstr "OSD'yi X saniye sonra otomatik kapat"
 msgctxt "#31194"
 msgid "Album duration"
 msgstr "Albüm süresi"
-
-#: /1080i/Includes_Labels.xml
-msgctxt "#31195"
-msgid "Light"
-msgstr "Açık"
 
 msgctxt "#31196"
 msgid "Up Next"
@@ -963,11 +899,6 @@ msgctxt "#31230"
 msgid "Calendar"
 msgstr "Takvim"
 
-#: /1080i/SkinSettings.xml
-msgctxt "#31231"
-msgid "Customise highlight colours"
-msgstr "Vurgu renklerini özelleştir"
-
 #: /1080i/Custom_1111_Dialog_ColourPicker.xml
 msgctxt "#31232"
 msgid "Gradient"
@@ -1104,11 +1035,6 @@ msgctxt "#31271"
 msgid "Image folder"
 msgstr "Görsel klasörü"
 
-#: /1080i/Includes_Search_View.xml
-msgctxt "#31272"
-msgid "Searching"
-msgstr "Aranıyor"
-
 #: /1080i/Includes_Items.xml
 msgctxt "#31274"
 msgid "Icon"
@@ -1175,11 +1101,6 @@ msgctxt "#31291"
 msgid "Search for movies$COMMA tvshows$COMMA and more."
 msgstr "Film$COMMA dizi$COMMA ve daha fazlasını arayın."
 
-#: /1080i/SkinSettings.xml
-msgctxt "#31292"
-msgid "Text labels"
-msgstr "Metin etiketleri"
-
 msgctxt "#31293"
 msgid "Cast and more info"
 msgstr "Oyuncular ve daha fazla bilgi"
@@ -1187,14 +1108,6 @@ msgstr "Oyuncular ve daha fazla bilgi"
 msgctxt "#31294"
 msgid "Bookmarks and chapters"
 msgstr "Yer imleri ve bölümler"
-
-msgctxt "#31295"
-msgid "Channels"
-msgstr "Kanallar"
-
-msgctxt "#31296"
-msgid "Playlist"
-msgstr "Oynatma listesi"
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31297"
@@ -1213,11 +1126,6 @@ msgstr "Bilgiler yükleniyor"
 msgctxt "#31300"
 msgid "Customise window background"
 msgstr "Pencere arka planını özelleştir"
-
-#: /1080i/Includes_Labels.xml
-msgctxt "#31301"
-msgid "Crew"
-msgstr "Ekip"
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31303"
@@ -1253,11 +1161,6 @@ msgstr "Genişlet"
 msgctxt "#31311"
 msgid "Weekly"
 msgstr "Haftalık"
-
-#: /1080i/Includes_MediaFilter.xml
-msgctxt "#31319"
-msgid "View"
-msgstr "Görünüm"
 
 #: /1080i/Includes_Views.xml
 msgctxt "#31320"
@@ -1345,10 +1248,6 @@ msgstr "Kanal Yayın Akışı"
 msgctxt "#31349"
 msgid "Up"
 msgstr "Yukarı"
-
-msgctxt "#31350"
-msgid "Thanks"
-msgstr "Teşekkürler"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31353"
@@ -1640,11 +1539,6 @@ msgctxt "#31424"
 msgid "Board"
 msgstr "Tahta"
 
-#: /1080i/Includes_Labels.xml
-msgctxt "#31425"
-msgid "Labels"
-msgstr "Etiketler"
-
 #: /1080i/Home.xml
 msgctxt "#31427"
 msgid "Initialising"
@@ -1860,11 +1754,6 @@ msgctxt "#31486"
 msgid "Dialog"
 msgstr "İletişim kutusu"
 
-#: /1080i/SkinSettings.xml
-msgctxt "#31487"
-msgid "and"
-msgstr "ve"
-
 #: /1080i/Includes_Labels.xml
 msgctxt "#31490"
 msgid "Cancelled"
@@ -1930,30 +1819,15 @@ msgctxt "#31502"
 msgid "More Options"
 msgstr "Daha Fazla Seçenek"
 
-#: /1080i/DialogVideoVersion.xml
-msgctxt "#31503"
-msgid "Extras"
-msgstr "Ekstralar"
-
 #: /1080i/Includes_Labels.xml
 msgctxt "#31504"
 msgid "Planned"
 msgstr "Planlandı"
 
 #: /1080i/SkinSettings.xml
-msgctxt "#31505"
-msgid "Skin user login screen on startup"
-msgstr "Başlangıçta tema kullanıcı giriş ekranını göster"
-
-#: /1080i/SkinSettings.xml
 msgctxt "#31506"
 msgid "Individual skin user widget configurations"
 msgstr "Kullanıcıya özel widget yapılandırmaları"
-
-#: /1080i/SkinSettings.xml
-msgctxt "#31507"
-msgid "pseudo profiles"
-msgstr "sahte profiller"
 
 #: /1080i/Custom_1195_SkinUserLoginScreen.xml
 msgctxt "#31508"
@@ -2070,11 +1944,6 @@ msgctxt "#31537"
 msgid "Edit submenu items"
 msgstr "Alt menü öğelerini düzenle"
 
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31538"
-msgid "Customise viewtypes"
-msgstr "Görünüm türlerini özelleştir"
-
 #: /1080i/Includes_Items.xml
 msgctxt "#31539"
 msgid "Use online gallery"
@@ -2110,21 +1979,6 @@ msgctxt "#31545"
 msgid "Premiering"
 msgstr "İlk kez yayınlanıyor"
 
-#: /1080i/Includes_Labels.xml
-msgctxt "#31547"
-msgid "Yesterday"
-msgstr "Dün"
-
-#: /1080i/SkinSettings.xml
-msgctxt "#31550"
-msgid "Change the visibility level of skin settings."
-msgstr "Tema ayarlarının görünürlük düzeyini değiştirin."
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31552"
-msgid "Settings level"
-msgstr "Ayar düzeyi"
-
 #: /1080i/SkinSettings.xml
 msgctxt "#31554"
 msgid "Wall Poster"
@@ -2154,21 +2008,6 @@ msgstr "Parlak Beyaz"
 msgctxt "#31563"
 msgid "Row Card"
 msgstr "Satır Kart"
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31564"
-msgid "General appearance and widget layout customisations."
-msgstr "Genel görünüm ve widget düzeni özelleştirmeleri."
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31565"
-msgid "Detailed adjustments and additional hub customisations."
-msgstr "Ayrıntılı ayarlar ve ek hub özelleştirmeleri."
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31566"
-msgid "Development tools and experimental options."
-msgstr "Geliştirici araçları ve deneysel seçenekler."
 
 #: /1080i/Custom_1116_Dialog_Shortcuts.xml
 msgctxt "#31567"

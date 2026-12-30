@@ -67,6 +67,7 @@
 
     <include name="Furniture_Footer_Right">
         <param name="visible">true</param>
+        <param name="include_studio">true</param>
         <definition>
             <control type="group">
                 <include>Dimension_Bottombar</include>
@@ -79,9 +80,8 @@
                         <control type="group">
                             <height>80</height>
                             <top>-5</top>
-                            <include condition="!Skin.HasSetting(Footer.DisableStudio)">Furniture_Studio</include>
+                            <include condition="!Skin.HasSetting(Footer.DisableStudio) + $PARAM[include_studio]">Furniture_Studio</include>
                             <include condition="!Skin.HasSetting(Footer.DisableNowPlaying)">Furniture_Player</include>
-                            <include condition="Skin.HasSetting(Footer.EnableCodecs)">Furniture_Codecs</include>
                         </control>
                     </control>
                 </control>
@@ -120,11 +120,7 @@
                     <centertop>50%</centertop>
                     <width>100</width>
                     <height>100</height>
-                    <control type="image">
-                        <bordersize>-4</bordersize>
-                        <texture colordiffuse="$VAR[ColorHighlight]">$INFO[Player.Progress,progress/circle/p,.png]</texture>
-                        <aspectratio align="center" aligny="center">keep</aspectratio>
-                    </control>
+                    <include>Texture_Progress_Circle</include>
                 </control>
             </control>
             <include content="Furniture_Busy_FloatingText">
@@ -140,7 +136,6 @@
             <itemgap>20</itemgap>
             <include>Furniture_SlidesOver</include>
             <visible>!Player.HasMedia | Skin.HasSetting(Footer.DisableNowPlaying)</visible>
-            <visible>String.IsEmpty(ListItem.VideoCodec) | !Skin.HasSetting(Footer.EnableCodecs)</visible>
             <control type="image">
                 <width>300</width>
                 <height>80</height>
@@ -149,64 +144,6 @@
                 <centertop>50%</centertop>
             </control>
         </control>
-    </include>
-    <include name="Furniture_Codecs">
-        <param name="colordiffuse">white</param>
-        <param name="infolabel_videoresolution">ListItem.VideoResolution</param>
-        <param name="infolabel_videoaspect">ListItem.VideoAspect</param>
-        <param name="infolabel_videocodec">ListItem.VideoCodec</param>
-        <param name="infolabel_audiocodec">ListItem.AudioCodec</param>
-        <param name="infolabel_audiochannels">ListItem.AudioChannels</param>
-        <param name="align">right</param>
-        <param name="itemgap">20</param>
-        <definition>
-            <control type="grouplist">
-                <visible>!String.IsEmpty($PARAM[infolabel_videoresolution])</visible>
-                <orientation>horizontal</orientation>
-                <align>$PARAM[align]</align>
-                <itemgap>$PARAM[itemgap]</itemgap>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_videoresolution],flags/color/resolution/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>66</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_videoresolution])</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_videoaspect],flags/color/aspectratio/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_videoaspect])</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_videocodec],flags/color/source/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_videocodec])</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_audiocodec],flags/color/audio/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_audiocodec])</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_audiochannels],flags/color/channels/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_audiochannels])</visible>
-                </control>
-            </control>
-        </definition>
     </include>
 
     <include name="Furniture_Footer_Left">
@@ -223,8 +160,8 @@
             <include content="View_Furniture_Footer_ViewLine" condition="Window.IsMedia + !Window.IsVisible(addonbrowser) + !Window.IsVisible(eventlog) + !Window.IsVisible(MyMusicPlaylistEditor.xml)">
                 <param name="visible">true</param>
                 <param name="use_subtext">true</param>
-                <param name="label">$INFO[Container.NumItems,, $LOCALIZE[31022]]</param>
-                <param name="sublabel">$LOCALIZE[31135]$INFO[Container.CurrentPage, , $LOCALIZE[20163] ]$INFO[Container.NumPages]</param>
+                <param name="label">$VAR[Label_Scrollbar_NumItems]</param>
+                <param name="sublabel">$VAR[Label_Scrollbar_NumPages]</param>
                 <param name="sub_visible">Control.HasFocus(60) | Control.HasFocus(610)</param>
             </include>
             <include content="View_Furniture_Footer_ViewLine" condition="$EXP[Exp_PlainBackgroundWindows]">
@@ -233,28 +170,21 @@
             </include>
         </control>
     </include>
-
-    <include name="Furniture_Footer">
-        <include>Furniture_Footer_Left</include>
-        <include>Furniture_Footer_Right</include>
-    </include>
-
-    <include name="Furniture_MainLabel">
-        <param name="id" />
-        <param name="textcolor">main_fg_90</param>
-        <param name="width">auto</param>
+    <!-- Single label footer line outside the views, such as the item count of the shown widget or search results -->
+    <include name="Furniture_Footer_Left_Label">
         <param name="visible">true</param>
-        <param name="align">left</param>
+        <param name="label_fallback"></param>
         <definition>
-            <control type="label" id="$PARAM[id]">
-                <label>$PARAM[label]</label>
-                <font>font_midi_bold</font>
-                <textcolor>$PARAM[textcolor]</textcolor>
-                <width max="$PARAM[max]">$PARAM[width]</width>
-                <height>40</height>
-                <centertop>50%</centertop>
-                <visible>$PARAM[visible]</visible>
-                <align>$PARAM[align]</align>
+            <control type="group">
+                <visible>!$EXP[Exp_InfoDialogs]</visible>
+                <control type="group">
+                    <include>Dimension_Bottombar</include>
+                    <include content="View_Furniture_Footer_ViewLine">
+                        <param name="visible">$PARAM[visible]</param>
+                        <param name="label">$PARAM[label]</param>
+                        <param name="label_fallback">$PARAM[label_fallback]</param>
+                    </include>
+                </control>
             </control>
         </definition>
     </include>
@@ -314,11 +244,11 @@
                             <description>Busy animation</description>
                             <animation effect="rotate" condition="$PARAM[spinspinner]" start="0" end="-360" loop="true" time="2000" center="auto">Conditional</animation>
                             <description>Busy animation</description>
-                            <control type="image">
-                                <bordersize>-4</bordersize>
-                                <texture colordiffuse="$VAR[ColorHighlight]" flipx="$PARAM[flipspinner]" flipy="$PARAM[flipspinner]">$INFO[$PARAM[progress],progress/circle/p,.png]</texture>
-                                <aspectratio align="center" aligny="center">keep</aspectratio>
-                            </control>
+                            <include content="Texture_Progress_Circle">
+                                <param name="progress">$PARAM[progress]</param>
+                                <param name="flipx">$PARAM[flipspinner]</param>
+                                <param name="flipy">$PARAM[flipspinner]</param>
+                            </include>
                         </include>
                     </control>
                 </control>
@@ -326,7 +256,9 @@
         </definition>
     </include>
 
+    <!-- background: true when icon is artwork instead of an icon shipped with the skin -->
     <include name="Furniture_ItemIcon">
+        <param name="background">false</param>
         <param name="bordersize">0</param>
         <param name="icon_colordiffuse">main_bg_90</param>
         <param name="icon_diffuse">diffuse/circle/provider_circle.png</param>
@@ -356,7 +288,7 @@
                 </control>
                 <control type="image">
                     <aspectratio>keep</aspectratio>
-                    <texture colordiffuse="$PARAM[icon_colordiffuse]" diffuse="$PARAM[icon_diffuse]">$PARAM[icon]</texture>
+                    <texture background="$PARAM[background]" colordiffuse="$PARAM[icon_colordiffuse]" diffuse="$PARAM[icon_diffuse]">$PARAM[icon]</texture>
                     <bordersize>$PARAM[bordersize]</bordersize>
                     <visible>$PARAM[icon_visible]</visible>
                 </control>
@@ -381,7 +313,7 @@
                         <param name="width">320</param>
                     </include>
                     <control type="label">
-                        <font>font_hint_bold</font>
+                        <font>font_itsy_bold_spaced</font>
                         <textcolor>main_fg_70</textcolor>
                         <shadowcolor>main_bg_30</shadowcolor>
                         <label>$PARAM[minilabel]</label>
@@ -391,7 +323,7 @@
                         <centertop>30</centertop>
                     </control>
                     <control type="label">
-                        <font>font_hint_bold</font>
+                        <font>font_itsy_bold_spaced</font>
                         <textcolor>main_fg_70</textcolor>
                         <shadowcolor>main_bg_30</shadowcolor>
                         <label>$PARAM[percentage_label]</label>
@@ -444,8 +376,14 @@
 
     <include name="Furniture_Reposition">
         <!-- <animation effect="slide" start="0" end="0,-700" condition="String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Wall) + !$EXP[Exp_InfoDialogs] + [Window.IsMedia | Window.IsVisible(Home) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1104)]">Conditional</animation> -->
-        <animation effect="slide" start="0" end="0,-70" time="300" tween="sine" easing="inout" condition="Window.IsActive(DialogSeekBar.xml) + [Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)] + ![Window.IsVisible(DialogSubtitles.xml) | Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogSelect.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | Window.IsVisible(FileBrowser.xml) | Window.IsVisible(DialogContextMenu.xml) | Window.IsVisible(DialogSlider.xml) | Window.IsVisible(1193)]">Conditional</animation>
-        <animation effect="slide" start="0" end="0,-80" time="300" tween="sine" easing="inout" condition="[Window.IsVisible(videoosd) | Window.ISVisible(musicosd)] + [Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)] + ![Window.IsVisible(DialogSubtitles.xml) | Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogSelect.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | Window.IsVisible(FileBrowser.xml) | Window.IsVisible(DialogContextMenu.xml) | Window.IsVisible(DialogSlider.xml) | Window.IsVisible(1193)]">Conditional</animation>
+        <animation effect="slide" start="0" end="0,-70" time="300" tween="sine" easing="inout" condition="Window.IsActive(DialogSeekBar.xml) + [Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)] + !$EXP[Exp_OSD_SliderVisible] + !$EXP[Exp_OSD_CardPanel] + !Window.IsActive(1152) + !$EXP[Exp_OSD_InfoLoading] + !$EXP[Exp_InfoDialogs]">Conditional</animation>
+        <animation effect="slide" start="0" end="0,-80" time="300" tween="sine" easing="inout" condition="[Window.IsVisible(videoosd) | Window.ISVisible(musicosd)] + [Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)] + !$EXP[Exp_OSD_SliderVisible] + !$EXP[Exp_OSD_CardPanel] + !Window.IsActive(1152) + !$EXP[Exp_OSD_InfoLoading] + !$EXP[Exp_InfoDialogs]">Conditional</animation>
+        <!-- Beside the OSD lists: their spotlight is where the text would be -->
+        <animation effect="slide" start="0" end="-700,0" time="300" tween="sine" easing="inout" condition="$EXP[Exp_OSD_ListDialog] + !$EXP[Exp_OSD_StreamCovered] + !$EXP[Exp_OSD_SliderVisible] + [Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)]">Conditional</animation>
+        <!-- Above the slider spotlight text. The seekbar and OSD slides are off while a slider is visible, so this is the full distance -->
+        <animation effect="slide" start="0" end="0,-380" time="300" tween="sine" easing="inout" condition="$EXP[Exp_OSD_SliderVisible] + [Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)]">Conditional</animation>
+        <!-- Above the cards of the lower OSD panels, level with their titles. Also the full distance -->
+        <animation effect="slide" start="0" end="0,-510" time="300" tween="sine" easing="inout" condition="$EXP[Exp_OSD_CardPanel] + !$EXP[Exp_OSD_SliderVisible] + [Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)] + !$EXP[Exp_OSD_InfoLoading] + !$EXP[Exp_InfoDialogs]">Conditional</animation>
     </include>
 
     <include name="Furniture_Busy_Main">

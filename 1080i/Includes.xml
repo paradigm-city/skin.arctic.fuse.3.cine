@@ -5,6 +5,7 @@
 
     <include file="Includes_Constants_FlixArt_Large.xml" condition="Skin.String(Skin.FlixArt.Size,Large)" />
     <include file="Includes_Constants_FlixArt_ExtraLarge.xml" condition="Skin.String(Skin.FlixArt.Size,ExtraLarge)" />
+    <include file="Includes_Constants_FlixArt_FullScreen.xml" condition="Skin.String(Skin.FlixArt.Size,FullScreen)" />
     <include file="Includes_Constants_4x3.xml" condition="String.IsEqual(Skin.AspectRatio,4:3)" />
     <include file="Includes_Constants_3x2.xml" condition="String.IsEqual(Skin.AspectRatio,3:2)" />
     <include file="Includes_Constants_16x10.xml" condition="String.IsEqual(Skin.AspectRatio,16:10)" />
@@ -14,12 +15,33 @@
     <include file="Includes_Constants_21x9.xml" condition="String.IsEqual(Skin.AspectRatio,21:9)" />
     <include file="Includes_Constants.xml" />
 
+    <!-- Includes for newer versions of Kodi, newest version first. Kodi keeps the first definition of a name,
+         so each version overrides the ones below it and then the baseline -->
+    <include file="v23/Dialog_DialogCustom.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,23)" />
+    <include file="v23/Dialog_DialogGameControllers.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,23)" />
+    <include file="v22/Dialog_DialogCustom.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,22)" />
+    <include file="v22/Dialog_DialogGameControllers.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,22)" />
+    <include file="v22/Dialog_DialogSelect.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,22)" />
+    <include file="v22/Dialog_Lists.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,22)" />
+    <include file="v22/Includes_Info.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,22)" />
+    <include file="v22/Includes_Labels.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,22)" />
+    <include file="v22/Includes_Lists.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,22)" />
+    <include file="v22/Includes_Maps_MPAA.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,22)" />
+
     <include file="Includes_Home.xml" />
     <include file="Includes_Settings.xml" />
-    <include file="Includes_SkinSettings.xml" />
     <include file="Includes_Hubs.xml" />
-    <include file="Includes_Categories.xml" />
     <include file="Includes_Background.xml" />
+    <include file="Includes_StartUp.xml" />
+    <include file="Includes_StartUp_Weather.xml" />
+    <include file="Includes_StartUp_Clouds.xml" />
+    <include file="Includes_StartUp_Foliage.xml" />
+    <include file="Includes_StartUp_Test.xml" />
+    <include file="Includes_StartUp_Test_Layers.xml" />
+    <include file="Includes_StartUp_Scenes.xml" />
+    <include file="Includes_StartUp_Scene_Layers.xml" />
+    <include file="Includes_StartUp_Test_Tokyo.xml" />
+    <include file="Includes_StartUp_Test_Countryside.xml" />
     <include file="Includes_Expressions.xml" />
     <include file="Includes_Colors.xml" />
     <include file="Includes_Defaults.xml" />
@@ -28,6 +50,7 @@
     <include file="Includes_Images.xml" />
     <include file="Includes_Buttons.xml" />
     <include file="Includes_ButtonMenu.xml" />
+    <include file="Includes_Categories.xml" />
 
     <include file="Dialog_Lists.xml" />
     <include file="Dialog_Parts.xml" />
@@ -41,6 +64,7 @@
     <include file="Dialog_DialogContextMenu.xml" />
     <include file="Dialog_DialogWeather.xml" />
     <include file="Dialog_DialogSettings.xml" />
+    <include file="Dialog_DialogSlider.xml" />
     <include file="Dialog_DialogSubtitles.xml" />
     <include file="Dialog_DialogPlot.xml" />
     <include file="Dialog_DialogGameControllers.xml" />
@@ -51,9 +75,12 @@
     <include file="Dialog_DialogPVRGroupManager.xml" />
     <include file="Dialog_DialogMediaSource.xml" />
     <include file="Dialog_DialogColorPicker.xml" />
+    <include file="Dialog_InfoLine.xml" />
+    <include file="Includes_InfoLine.xml" />
     <include file="Dialog_DialogShortcuts.xml" />
     <include file="Dialog_DialogTrailer.xml" />
     <include file="Dialog_DialogCustom.xml" />
+    <include file="Dialog_DialogSetupWizard.xml" />
     <include file="Dialog_DialogView.xml" />
     <include file="Dialog_SmartPlaylistEditor.xml" />
     <include file="Dialog_FileBrowser.xml" />
@@ -68,6 +95,9 @@
     <include file="Includes_Actions.xml" />
     <include file="Includes_Animations.xml" />
     <include file="Includes_Weather.xml" />
+    <include file="Includes_Weather_Trend.xml" />
+    <include file="Includes_Weather_Trend_UV.xml" />
+    <include file="Includes_Weather_Radar.xml" />
     <include file="Includes_Lists.xml" />
     <include file="Includes_Layouts.xml" />
     <include file="Includes_Widgets.xml" />
@@ -82,12 +112,15 @@
     <include file="Includes_Views_Row.xml" />
     <include file="Includes_Views_Wall.xml" />
     <include file="Includes_Views_Combined.xml" />
+    <include file="Includes_Views_Combined_Wall.xml" />
     <include file="Includes_Views_PVR.xml" />
+    <include file="Includes_Views_Wireframe.xml" />
 
     <include file="Includes_Search.xml" />
 
     <include file="script-skinvariables-images-includes.xml" />
     <include file="script-skinvariables-labels-includes.xml" />
+    <include file="Includes_DefaultPalette.xml" condition="String.IsEmpty(Skin.String(SkinVariables.SkinUser))" />
     <include file="script-skinvariables-generator-includes-.xml" condition="String.IsEmpty(Skin.String(SkinVariables.SkinUser))" />
     <include file="script-skinvariables-skinusers.xml" condition="!String.IsEmpty(Skin.String(SkinVariables.SkinUser))" />
     <include file="script-skinvariables-includes.xml" />

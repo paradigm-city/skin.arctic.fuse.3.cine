@@ -1,0 +1,19 @@
+# Problems check_skin.py knows about. They are counted, but do not fail the run.
+# One key per line, as printed in [brackets] by the check. List them with --known.
+# Remove a line once the problem is fixed.
+
+# Optional image packs the user picks in the skin settings. Kodi offers to install them.
+addon:not-required:resource.images.arctic.waves
+addon:not-required:resource.images.moviecountryicons.maps
+addon:not-required:resource.images.studios.white
+addon:not-required:resource.images.weatherfanart.multi
+
+# Cine: Furniture_Header uses a font that is not defined
+ref:font:font_header
+
+# Upstream. The image is only compared with an old setting, never shown.
+texture:special://skin/extras/backgrounds/pink_blur.jpg
+
+# Upstream translations
+po:language/resource.language.uk_ua/strings.po
+dup:string:hu_hu:31144

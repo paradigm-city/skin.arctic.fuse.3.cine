@@ -7,11 +7,6 @@
         <height>view_bar</height>
     </include>
 
-    <include name="Dimension_Topbar">
-        <include>Dimension_Furniture</include>
-        <top>view_pad</top>
-    </include>
-
     <include name="Dimension_Bottombar">
         <include>Dimension_Furniture</include>
         <bottom>view_pad</bottom>
@@ -22,13 +17,6 @@
         <right>$PARAM[pad]</right>
         <top>$PARAM[pad]</top>
         <bottom>$PARAM[pad]</bottom>
-    </include>
-
-    <include name="Dimension_DialogNumeric">
-        <width>600</width>
-        <centertop>50%</centertop>
-        <centerleft>50%</centerleft>
-        <height>920</height>
     </include>
 
     <include name="Dimension_DialogPlaylistRule">
@@ -106,6 +94,12 @@
         <include>Dimension_DialogCenter</include>
     </include>
 
+    <!-- The full menu without its left group -->
+    <include name="Dimension_DialogStepMenu">
+        <width>1120</width>
+        <include>Dimension_DialogCenter</include>
+    </include>
+
     <include name="Dimension_DialogHugeMenu">
         <width>1280</width>
         <include>Dimension_DialogCenter</include>
@@ -179,17 +173,33 @@
 
     <include name="Dimension_Info_Line_Pillbox">
         <centertop>50%</centertop>
-        <height>30</height>
+        <height>26</height>
     </include>
 
     <include name="Dimension_Object_InfoCircle_Text_Top">
         <height>10</height>
-        <centertop>24</centertop>
+        <centerbottom>32</centerbottom>
+        <!-- <centertop>24</centertop> -->
     </include>
 
     <include name="Dimension_Object_InfoCircle_Text_Sub">
         <height>10</height>
-        <centerbottom>25</centerbottom>
+        <centertop>26</centertop>
+        <!-- <centerbottom>32</centerbottom> -->
+    </include>
+
+    <!-- Item backing: the artwork height, or on a full size panel the itemlayout less its 40 gap below (bottom 0 inside a group already at panel height) -->
+    <include name="Dimension_Layout_Panel">
+        <param name="panel">false</param>
+        <param name="bottom">40</param>
+        <definition>
+            <include content="Object_Height" condition="![$PARAM[panel]]">
+                <param name="height">$PARAM[item_h]</param>
+            </include>
+            <include content="Object_Bottom" condition="$PARAM[panel]">
+                <param name="bottom">$PARAM[bottom]</param>
+            </include>
+        </definition>
     </include>
 
 </includes>

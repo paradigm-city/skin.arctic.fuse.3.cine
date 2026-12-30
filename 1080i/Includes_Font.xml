@@ -104,9 +104,13 @@
 
     <include name="Font_Default">
         <param name="font_bold">Inter-Bold.ttf</param>
+        <param name="font_bold_lines">Inter-Bold-Lines.ttf</param>
+        <param name="font_bold_lines_tiny">Inter-Bold-Lines-Tiny.ttf</param>
+        <param name="font_bold_spaced">Inter-Bold-Spaced.ttf</param>
         <param name="font_regular">Inter-Regular.ttf</param>
         <param name="font_light">Inter-Light.ttf</param>
         <param name="style_light" />
+        <param name="size_itsy">12</param>
         <param name="size_hint">12</param>
         <param name="size_tiny">17</param>
         <param name="size_mini">19</param>
@@ -152,64 +156,6 @@
                 <size>$PARAM[size_midi_x2]</size>
             </font>
 
-            <!-- <font>
-                <name>font_title_midi_1</name>
-                <filename>titles/LavishlyYours.ttf</filename>
-                <linespacing>0.8</linespacing>
-                <size>$PARAM[size_midi_x2]</size>
-            </font>
-            <font>
-                <name>font_title_midi_2</name>
-                <filename>titles/BungeeShade.ttf</filename>
-                <linespacing>0.9</linespacing>
-                <size>$PARAM[size_midi_x2]</size>
-            </font>
-            <font>
-                <name>font_title_midi_3</name>
-                <filename>titles/PermanentMarker.ttf</filename>
-                <linespacing>0.8</linespacing>
-                <size>$PARAM[size_midi_x2]</size>
-            </font>
-            <font>
-                <name>font_title_midi_4</name>
-                <filename>titles/Condiment.ttf</filename>
-                <linespacing>0.9</linespacing>
-                <size>$PARAM[size_midi_x2]</size>
-            </font>
-            <font>
-                <name>font_title_midi_5</name>
-                <filename>titles/OoohBaby.ttf</filename>
-                <linespacing>0.9</linespacing>
-                <size>$PARAM[size_midi_x2]</size>
-            </font>
-            <font>
-                <name>font_title_midi_6</name>
-                <filename>titles/Aboreto.ttf</filename>
-                <size>$PARAM[size_midi_x2]</size>
-            </font>
-            <font>
-                <name>font_title_midi_7</name>
-                <filename>titles/Sail.ttf</filename>
-                <size>$PARAM[size_midi_x2]</size>
-            </font>
-            <font>
-                <name>font_title_midi_8</name>
-                <filename>titles/Barrio.ttf</filename>
-                <size>$PARAM[size_midi_x2]</size>
-            </font>
-            <font>
-                <name>font_title_midi_9</name>
-                <filename>titles/Turnaround.ttf</filename>
-                <size>$PARAM[size_midi_x2]</size>
-            </font>
-            <font>
-                <name>font_title_midi_0</name>
-                <filename>titles/Meddon.ttf</filename>
-                <linespacing>0.6</linespacing>
-                <size>$PARAM[size_midi_x2]</size>
-            </font> -->
-
-
             <font>
                 <name>font_title_main</name>
                 <filename>$PARAM[font_bold]</filename>
@@ -249,10 +195,27 @@
                 <size>$PARAM[size_tiny]</size>
             </font>
             <font>
+                <name>font_tiny_bold_lines</name>
+                <filename>$PARAM[font_bold_lines_tiny]</filename>
+                <size>$PARAM[size_tiny]</size>
+            </font>
+            <font>
                 <name>font_hint_bold</name>
                 <filename>$PARAM[font_bold]</filename>
                 <style>uppercase</style>
                 <size>$PARAM[size_hint]</size>
+            </font>
+            <font>
+                <name>font_hint_bold_lines</name>
+                <filename>$PARAM[font_bold_lines]</filename>
+                <style>uppercase</style>
+                <size>$PARAM[size_hint]</size>
+            </font>
+            <font>
+                <name>font_itsy_bold_spaced</name>
+                <filename>$PARAM[font_bold_spaced]</filename>
+                <style>uppercase</style>
+                <size>$PARAM[size_itsy]</size>
             </font>
 
             <!-- Standard Fonts -->
@@ -264,6 +227,12 @@
             <font>
                 <name>font_head</name>
                 <filename>$PARAM[font_regular]</filename>
+                <size>$PARAM[size_head]</size>
+            </font>
+            <font>
+                <name>font_head_light</name>
+                <filename>$PARAM[font_light]</filename>
+                <style>$PARAM[style_light]</style>
                 <size>$PARAM[size_head]</size>
             </font>
             <font>

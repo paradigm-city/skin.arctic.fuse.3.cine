@@ -138,7 +138,16 @@
             <value>{item_widget_sortby}</value>
         </rule>
     </rules>
-    <value name="widget_limit">{item_widget_limit}</value>
+    <rules name="widget_limit">
+        <rule>
+            <condition>{item_widget_style}==Ranked</condition>
+            <value>9</value>
+        </rule>
+        <rule>
+            <condition>True</condition>
+            <value>{item_widget_limit}</value>
+        </rule>
+    </rules>
     <rules name="widget_sortorder">
         <rule>
             <condition>{item_widget_sortorder}==True</condition>
@@ -151,8 +160,22 @@
     </rules>
     <rules name="widget_visible">
         <rule>
+            <condition>{item_path}==Weather</condition>
+            <value>Weather.IsFetched</value>
+        </rule>
+        <rule>
             <condition>{item_path}&lt;&lt;Stacked_</condition>
             <value>Control.IsVisible({widget_prev_id})</value>
+        </rule>
+        <rule>
+            <condition>True</condition>
+            <value>True</value>
+        </rule>
+    </rules>
+    <rules name="widget_hub_visible">
+        <rule>
+            <condition>{item_path}==Weather</condition>
+            <value>Weather.IsFetched</value>
         </rule>
         <rule>
             <condition>True</condition>
@@ -171,6 +194,10 @@
     </rules>
     <rules name="widget_isautoscroll">
         <rule>
+            <condition>{item_path}==Weather</condition>
+            <value>False</value>
+        </rule>
+        <rule>
             <condition>{item_widget_autoscroll}==True</condition>
             <value>True</value>
         </rule>
@@ -186,13 +213,20 @@
             <value><![CDATA[<include>Weather_Details_HighLow_Items</include>]]></value>
         </rule>
     </rules>
+    <rules name="widget_content_include">
+        <rule>
+            <condition>{item_path}==Weather</condition>
+            <value>Weather_Details_HighLow_Items</value>
+        </rule>
+        <rule>
+            <condition>True</condition>
+            <value>Object_Null</value>
+        </rule>
+    </rules>
     <rules name="widget_custom_onclick">
         <rule>
             <condition>{item_path}==Custom_Submenu</condition>
-            <value><![CDATA[
-                <onclick condition="String.IsEmpty(ListItem.Property(target))">$INFO[ListItem.FolderPath]</onclick>
-                <onclick condition="!String.IsEmpty(ListItem.Property(target))">ActivateWindow($INFO[ListItem.Property(target)],$INFO[ListItem.FolderPath],return)</onclick>
-            ]]></value>
+            <value><![CDATA[<include>Widget_Submenu_OnClick</include>]]></value>
         </rule>
     </rules>
     <rules name="widget_usewidgetlabel">
@@ -229,6 +263,14 @@
             <value>True</value>
         </rule>
         <rule>
+            <condition>{item_path}&lt;&lt;plugin://plugin.video.themoviedb.helper/?info=sync_becauseyouwatched</condition>
+            <value>True</value>
+        </rule>
+        <rule>
+            <condition>{item_path}&lt;&lt;plugin://plugin.video.themoviedb.helper/?info=sync_becausemostwatched</condition>
+            <value>True</value>
+        </rule>
+        <rule>
             <condition>{item_path}&lt;&lt;plugin://script.skinvariables/?info=get_params_file</condition>
             <value>True</value>
         </rule>
@@ -238,6 +280,10 @@
         </rule>
     </rules>
 
+    <value name="widget_showoverlay">false</value>
+    <value name="widget_hideartwork">false</value>
+    <value name="widget_infopanel_onfocus">ClearProperty(InfoPanel.FullSwitch,Home)</value>
+    <value name="widget_category_navigation">Widget_Combined_Categories_Navigation</value>
     <rules name="widgetconstants_affix">
         <rule>
             <condition>True</condition>

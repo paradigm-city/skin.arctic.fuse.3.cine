@@ -1,0 +1,341 @@
+{
+ "upstream": "2f400976878fb226cd3b3f18292a461dcd32097e",
+ "sizes": {
+  "1080i/Custom_1183_Header_Overlay.xml": {
+   "": {
+    "<height>80": 1,
+    "<left>view_pad": 1,
+    "<param name=\"visible_right\">true": 1,
+    "<right>view_pad": 1,
+    "<top>40": 1
+   }
+  },
+  "1080i/DialogSeekBar.xml": {
+   "": {
+    "<param name=\"include_right\">true": 1
+   }
+  },
+  "1080i/Dialog_DialogProcessInfo.xml": {
+   "Process_Details_Button #$PARAM[id]": {
+    "<bottom>210": 1,
+    "<top>240": 1
+   },
+   "Process_Drawing": {
+    "<top>240": 1
+   }
+  },
+  "1080i/Dialog_DialogSlider.xml": {
+   "DialogSlider_Ruler #11": {
+    "<height>32": 1,
+    "<left>-16": 1,
+    "<right>-16": 1
+   },
+   "DialogSlider_RulerGroup": {
+    "<bottom>330": 1,
+    "<width>560": 1
+   },
+   "DialogSlider_RulerLayer": {
+    "<itemgap>-133": 1,
+    "<width>700": 1
+   },
+   "DialogSlider_RulerStep": {
+    "<param name=\"height\">8": 1,
+    "<width>7": 1
+   },
+   "DialogSlider_RulerStep_Fill": {
+    "<width>10": 2
+   },
+   "DialogSlider_RulerStep_FillBar": {
+    "<height>10": 1
+   },
+   "DialogSlider_RulerStep_Label": {
+    "<bottom>40": 1
+   },
+   "DialogSlider_RulerStep_Major": {
+    "<param name=\"height\">16": 1
+   },
+   "DialogSlider_RulerStep_Nib": {
+    "<height>14": 1,
+    "<height>20": 1,
+    "<width>14": 1,
+    "<width>20": 1
+   },
+   "DialogSlider_RulerStep_Tick": {
+    "<bottom>16": 1
+   }
+  },
+  "1080i/Includes_Background.xml": {
+   "Background_FallbackPortrait": {
+    "<height>flixart_size_h": 1,
+    "<right>0": 1,
+    "<top>0": 1,
+    "<width>flixart_size_w": 1
+   },
+   "Background_FallbackPortrait #99971": {
+    "<height>1": 1,
+    "<left>0": 1,
+    "<top>0": 1,
+    "<width>1": 1
+   },
+   "Background_FallbackPortrait #99972": {
+    "<height>1": 1,
+    "<left>0": 1,
+    "<top>0": 1,
+    "<width>1": 1
+   }
+  },
+  "1080i/Includes_Constants.xml": {
+   "": {
+    "<constant name=\"-osd_itemgap\">-30": 1,
+    "<constant name=\"info_tag_offset_y\">-3": 1,
+    "<constant name=\"osd_itemgap\">30": 1,
+    "<constant name=\"osd_streamrow_w\">680": 1
+   }
+  },
+  "1080i/Includes_Defaults.xml": {
+   "Defs_OSD_Button": {
+    "<height>64": 1,
+    "<textoffsety>36": 1,
+    "<width>64": 1
+   }
+  },
+  "1080i/Includes_DialogInfo.xml": {
+   "DialogInfo_MusicFileInfo #50300": {
+    "<height>170": 1,
+    "<height>widget_items_h": 1,
+    "<itemgap>0": 1,
+    "<top>160": 1,
+    "<top>widget_label_t": 1
+   },
+   "DialogInfo_MusicFileInfo #50300 #5030": {
+    "<height>80": 1,
+    "<top>0": 1
+   },
+   "DialogInfo_MusicFileInfo #50300 #5030 #50301": {
+    "<height>80": 1,
+    "<left>view_pad": 1,
+    "<right>view_pad": 1
+   },
+   "DialogInfo_MusicFileInfo #50300 #5030 #5132": {
+    "<height>80": 2,
+    "<left>view_pad": 1,
+    "<right>20": 1,
+    "<right>view_pad": 1
+   },
+   "DialogInfo_MusicFileInfo #50300 #5031": {
+    "<height>80": 1,
+    "<top>90": 1
+   },
+   "DialogInfo_MusicFileInfo #50300 #5031 #50311": {
+    "<height>80": 1,
+    "<left>view_pad": 1,
+    "<right>view_pad": 1
+   },
+   "DialogInfo_MusicFileInfo #50300 #5031 #5133": {
+    "<height>80": 2,
+    "<left>view_pad": 1,
+    "<right>20": 1,
+    "<right>view_pad": 1
+   },
+   "DialogInfo_MusicFileInfo #50300 #5130": {
+    "<height>widget_label_h": 1,
+    "<left>view_pad": 1,
+    "<param name=\"left\">0": 1,
+    "<param name=\"top\">20": 1,
+    "<right>view_pad": 1
+   },
+   "DialogInfo_MusicFileInfo #50300 #5134": {
+    "<height>560": 3,
+    "<itemgap>0": 2,
+    "<left>880": 1,
+    "<left>view_pad": 1,
+    "<right>0": 1,
+    "<right>view_pad": 1,
+    "<top>20": 1,
+    "<width>860": 1
+   },
+   "DialogInfo_MusicFileInfo #50300 #5139": {
+    "<height>350": 1
+   }
+  },
+  "1080i/Includes_Dimensions.xml": {
+   "Dimension_Info_Line_Pillbox": {
+    "<height>26": 1
+   }
+  },
+  "1080i/Includes_Font.xml": {
+   "Font_Default": {
+    "<param name=\"size_head\">30": 1,
+    "<param name=\"size_hint\">12": 1,
+    "<param name=\"size_huge\">34": 1,
+    "<param name=\"size_huge_x2\">69": 1,
+    "<param name=\"size_main\">22": 1,
+    "<param name=\"size_main_x2\">45": 1,
+    "<param name=\"size_midi\">26": 1,
+    "<param name=\"size_midi_x2\">51": 1,
+    "<param name=\"size_mini\">19": 1,
+    "<param name=\"size_tiny\">17": 1
+   },
+   "Font_Static": {
+    "<size>10": 1,
+    "<size>104": 1,
+    "<size>13": 1,
+    "<size>18": 2,
+    "<size>184": 1,
+    "<size>19": 2,
+    "<size>21": 1,
+    "<size>27": 1,
+    "<size>35": 1,
+    "<size>64": 1
+   }
+  },
+  "1080i/Includes_Furniture.xml": {
+   "Furniture_Header": {
+    "<param name=\"include_right\">false": 1
+   }
+  },
+  "1080i/Includes_Info.xml": {
+   "InfoLine_Content": {
+    "<param name=\"left\">-8": 1,
+    "<param name=\"width\">53": 1
+   },
+   "Info_Line_Badge": {
+    "<param name=\"flag_width\">57": 1
+   },
+   "Info_Line_Caption": {
+    "<param name=\"caption_top\">-10": 1,
+    "<param name=\"value_top\">6": 1
+   },
+   "Info_Line_Flag": {
+    "<param name=\"height\">38": 1,
+    "<param name=\"width\">57": 1
+   },
+   "Info_Line_Pill_Icon": {
+    "<height>19": 1,
+    "<param name=\"width\">40": 1,
+    "<width>30": 1
+   },
+   "Info_Meta_Object": {
+    "<height>26": 1,
+    "<param name=\"icon_w\">26": 1
+   }
+  },
+  "1080i/Includes_InfoLine.xml": {
+   "InfoLine_Badges": {
+    "<param name=\"flag_width\">64": 1,
+    "<param name=\"flag_width\">78": 1
+   }
+  },
+  "1080i/Includes_Layouts.xml": {
+   "Layout_StreamRow": {
+    "<height>32": 2,
+    "<left>32": 1,
+    "<left>48": 1,
+    "<left>74": 1,
+    "<left>80": 1,
+    "<param name=\"left\">56": 1,
+    "<right>32": 1,
+    "<width>32": 1,
+    "<width>48": 1
+   }
+  },
+  "1080i/Includes_OSD.xml": {
+   "OSD_Button_Icon_Overlay": {
+    "<param name=\"bordersize\">10": 1,
+    "<param name=\"itemgap\">32": 1,
+    "<param name=\"size\">64": 1
+   },
+   "OSD_CustomDialog_FakeButton #600$PARAM[id]": {
+    "<width>64": 1
+   },
+   "OSD_CustomDialog_GroupList": {
+    "<centerbottom>64": 2,
+    "<height>96": 2
+   },
+   "OSD_Progress_Bar": {
+    "<bottom>122": 1,
+    "<centerbottom>48": 1,
+    "<height>10": 1,
+    "<height>64": 1
+   },
+   "OSD_Progress_BarControls": {
+    "<height>10": 3,
+    "<height>6": 1
+   },
+   "OSD_Progress_BarControls #401": {
+    "<height>90": 1,
+    "<left>-45": 1,
+    "<right>-45": 1
+   },
+   "OSD_Progress_BarControls #402": {
+    "<height>90": 1,
+    "<left>-45": 1,
+    "<right>-45": 1
+   },
+   "OSD_Progress_Details_Grouplist_Def": {
+    "<bottom>182": 1
+   },
+   "OSD_Progress_Labels": {
+    "<centerbottom>172": 2,
+    "<height>10": 2
+   },
+   "OSD_Progress_Markers": {
+    "<height>10": 1
+   },
+   "OSD_Spotlight": {
+    "<bottom>210": 1,
+    "<height>130": 1,
+    "<height>32": 1,
+    "<top>88": 1
+   },
+   "OSD_Spotlight #$PARAM[id]": {
+    "<height>72": 1,
+    "<top>14": 1
+   },
+   "OSD_Stream_List": {
+    "<bottom>360": 1,
+    "<centerright>-52": 1,
+    "<right>-32": 1,
+    "<top>260": 1,
+    "<top>320": 2
+   }
+  },
+  "1080i/Includes_Objects.xml": {
+   "Object_StartUp_Logo": {
+    "<itemgap>0": 1
+   }
+  },
+  "1080i/MusicOSD.xml": {
+   "": {
+    "<centerbottom>170": 1,
+    "<height>128": 1,
+    "<left>-64": 1,
+    "<right>-64": 1
+   },
+   "#6091": {
+    "<centerbottom>64": 1,
+    "<height>96": 1
+   },
+   "#6092": {
+    "<centerbottom>64": 1,
+    "<height>96": 1
+   }
+  },
+  "1080i/VideoOSD.xml": {
+   "": {
+    "<centerbottom>170": 1,
+    "<height>128": 1,
+    "<left>-64": 1,
+    "<right>-64": 1
+   },
+   "#6091": {
+    "<centerbottom>64": 1,
+    "<height>96": 1
+   },
+   "#6092": {
+    "<centerbottom>64": 1,
+    "<height>96": 1
+   }
+  }
+ }
+}

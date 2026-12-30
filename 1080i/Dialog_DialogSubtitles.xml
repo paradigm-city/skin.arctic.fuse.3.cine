@@ -5,9 +5,13 @@
         <include content="Object_Hidden_List">
             <param name="id">150</param>
             <onright>120</onright>
+            <onright condition="$EXP[Exp_DialogSubtitles_NoResults]">9000</onright>
             <onleft>120</onleft>
+            <onleft condition="$EXP[Exp_DialogSubtitles_NoResults]">9000</onleft>
             <onup>120</onup>
+            <onup condition="$EXP[Exp_DialogSubtitles_NoResults]">9000</onup>
             <ondown>120</ondown>
+            <ondown condition="$EXP[Exp_DialogSubtitles_NoResults]">9000</ondown>
         </include>
         <control type="image" id="110" description="Service Logo">
             <visible>false</visible>
@@ -45,7 +49,6 @@
                                 <param name="id">120</param>
                                 <param name="items_label">$LOCALIZE[287]</param>
                             </include>
-                            <include>Part_CloseButton</include>
                         </control>
                         <control type="group">
                             <include>Size_Group_Body</include>
@@ -114,6 +117,13 @@
                 <param name="icon">special://skin/extras/icons/search.png</param>
                 <label>$LOCALIZE[137]</label>
             </include>
+            <include>DialogSubtitles_Services</include>
+        </definition>
+    </include>
+
+    <!-- One item for each of Kodi's first ten services -->
+    <include name="DialogSubtitles_Services">
+        <definition>
             <include content="DialogSubtitles_Items_ListItem">
                 <param name="id">01</param>
                 <param name="pos">0</param>
@@ -154,8 +164,6 @@
                 <param name="id">10</param>
                 <param name="pos">9</param>
             </include>
-
-
         </definition>
     </include>
 

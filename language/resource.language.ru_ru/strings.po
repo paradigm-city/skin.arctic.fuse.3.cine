@@ -163,11 +163,6 @@ msgctxt "#31030"
 msgid "Critics"
 msgstr "Рецензии"
 
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31031"
-msgid "HDR type"
-msgstr "тип HDR"
-
 #: /1080i/DialogPVRChannelManager.xml
 msgctxt "#31032"
 msgid "Apply"
@@ -328,11 +323,6 @@ msgctxt "#31065"
 msgid "Creator"
 msgstr "Автор"
 
-#: /1080i/Includes_Search.xml
-msgctxt "#31066"
-msgid "Discover"
-msgstr "Обзор"
-
 #: /1080i/Includes_Labels.xml
 msgctxt "#31067"
 msgid "Cinematography"
@@ -384,16 +374,6 @@ msgctxt "#31077"
 msgid "More Information"
 msgstr "Детали"
 
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31078"
-msgid "Use fake label textboxes"
-msgstr "Использовать фиктивные поля для меток"
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31079"
-msgid "improves performance on Omega"
-msgstr "улучшает производительность на Omega"
-
 #: /1080i/Dialog_DialogCustom.xml
 msgctxt "#31080"
 msgid "Button"
@@ -403,11 +383,6 @@ msgstr "Кнопка"
 msgctxt "#31081"
 msgid "Others"
 msgstr "Другие"
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31082"
-msgid "Ratings style"
-msgstr "Стиль рейтингов"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31083"
@@ -456,11 +431,6 @@ msgctxt "#31092"
 msgid "Detailed information"
 msgstr "Подробная информация"
 
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31093"
-msgid "Cycle extra fanart"
-msgstr "Смена дополнительного фан-арта"
-
 #: /1080i/SkinSettings.xml
 msgctxt "#31094"
 msgid "Mouse pointer size"
@@ -495,11 +465,6 @@ msgstr "Последний выпуск"
 msgctxt "#31100"
 msgid "Row Board"
 msgstr "Ряд панелей"
-
-#: /1080i/Includes_Views_Wall.xml
-msgctxt "#31101"
-msgid "Wall Board"
-msgstr "Стена панелей"
 
 #: /1080i/Includes_DialogInfo.xml
 msgctxt "#31102"
@@ -564,11 +529,6 @@ msgstr "Хабы"
 msgctxt "#31115"
 msgid "Australian summer"
 msgstr "Австралийское лето"
-
-#: /1080i/SkinSettings.xml
-msgctxt "#31116"
-msgid "Winter frost"
-msgstr "Зимний мороз"
 
 #: /1080i/DialogPlayerProcessInfo.xml
 msgctxt "#31117"
@@ -650,11 +610,6 @@ msgctxt "#31135"
 msgid "Page"
 msgstr "Страница"
 
-#: /1080i/SkinSettings.xml /1080i/Includes_Labels.xml
-msgctxt "#31137"
-msgid "Detailed"
-msgstr "Детальный"
-
 msgctxt "#31138"
 msgid "Aqua Classic"
 msgstr "Аква Классик"
@@ -703,11 +658,6 @@ msgctxt "#31158"
 msgid "Layout"
 msgstr "Разметка"
 
-#: /1080i/Custom_1120_VideoInfo_Details.xml
-msgctxt "#31159"
-msgid "Version"
-msgstr "Версия"
-
 msgctxt "#31160"
 msgid "REC"
 msgstr "Запись"
@@ -731,11 +681,6 @@ msgstr "Назад"
 msgctxt "#31167"
 msgid "Logo"
 msgstr "Логотип"
-
-#: /1080i/Includes_Views_List.xml
-msgctxt "#31168"
-msgid "List Square"
-msgstr "Список квадратов"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31169"
@@ -789,10 +734,6 @@ msgctxt "#31185"
 msgid "Autoscroll"
 msgstr "Автопрокрутка"
 
-msgctxt "#31186"
-msgid "Behaviour"
-msgstr "Поведение"
-
 msgctxt "#31187"
 msgid "Autoscroll time interval"
 msgstr "Интервал автопрокрутки"
@@ -809,11 +750,6 @@ msgstr "Закрыть OSD после X секунд"
 msgctxt "#31194"
 msgid "Album duration"
 msgstr "Продолжительность альбома"
-
-#: /1080i/Includes_Labels.xml
-msgctxt "#31195"
-msgid "Light"
-msgstr "Светлый"
 
 msgctxt "#31196"
 msgid "Up Next"
@@ -973,11 +909,6 @@ msgctxt "#31230"
 msgid "Calendar"
 msgstr "Календарь"
 
-#: /1080i/SkinSettings.xml
-msgctxt "#31231"
-msgid "Customise highlight colours"
-msgstr "Настроить цвета подсветки"
-
 #: /1080i/Custom_1111_Dialog_ColourPicker.xml
 msgctxt "#31232"
 msgid "Gradient"
@@ -1114,11 +1045,6 @@ msgctxt "#31271"
 msgid "Image folder"
 msgstr "Папка изображений"
 
-#: /1080i/Includes_Search_View.xml
-msgctxt "#31272"
-msgid "Searching"
-msgstr "Поиск"
-
 #: /1080i/Includes_Items.xml
 msgctxt "#31274"
 msgid "Icon"
@@ -1185,11 +1111,6 @@ msgctxt "#31291"
 msgid "Search for movies$COMMA tvshows$COMMA and more."
 msgstr "Поиск фильмов$COMMA, сериалов$COMMA и многого другого."
 
-#: /1080i/SkinSettings.xml
-msgctxt "#31292"
-msgid "Text labels"
-msgstr "Текстовые метки"
-
 msgctxt "#31293"
 msgid "Cast and more info"
 msgstr "Актеры и дополнительная информация"
@@ -1197,14 +1118,6 @@ msgstr "Актеры и дополнительная информация"
 msgctxt "#31294"
 msgid "Bookmarks and chapters"
 msgstr "Закладки и главы"
-
-msgctxt "#31295"
-msgid "Channels"
-msgstr "Каналы"
-
-msgctxt "#31296"
-msgid "Playlist"
-msgstr "Плейлист"
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31297"
@@ -1223,11 +1136,6 @@ msgstr "Информация загружается"
 msgctxt "#31300"
 msgid "Customise window background"
 msgstr "Настроить фон окна"
-
-#: /1080i/Includes_Labels.xml
-msgctxt "#31301"
-msgid "Crew"
-msgstr "Съёмочная группа"
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31303"
@@ -1263,11 +1171,6 @@ msgstr "Расширить"
 msgctxt "#31311"
 msgid "Weekly"
 msgstr "Еженедельный"
-
-#: /1080i/Includes_MediaFilter.xml
-msgctxt "#31319"
-msgid "View"
-msgstr "Вид"
 
 #: /1080i/Includes_Views.xml
 msgctxt "#31320"
@@ -1355,10 +1258,6 @@ msgstr "Телегид"
 msgctxt "#31349"
 msgid "Up"
 msgstr "Вверх"
-
-msgctxt "#31350"
-msgid "Thanks"
-msgstr "Спасибо"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31353"
@@ -1650,11 +1549,6 @@ msgctxt "#31424"
 msgid "Board"
 msgstr "Панель"
 
-#: /1080i/Includes_Labels.xml
-msgctxt "#31425"
-msgid "Labels"
-msgstr "Метки"
-
 #: /1080i/Home.xml
 msgctxt "#31427"
 msgid "Initialising"
@@ -1870,11 +1764,6 @@ msgctxt "#31486"
 msgid "Dialog"
 msgstr "Диалог"
 
-#: /1080i/SkinSettings.xml
-msgctxt "#31487"
-msgid "and"
-msgstr "и"
-
 #: /1080i/Includes_Labels.xml
 msgctxt "#31490"
 msgid "Cancelled"
@@ -1940,30 +1829,15 @@ msgctxt "#31502"
 msgid "More Options"
 msgstr "Больше опций"
 
-#: /1080i/DialogVideoVersion.xml
-msgctxt "#31503"
-msgid "Extras"
-msgstr "Дополнения"
-
 #: /1080i/Includes_Labels.xml
 msgctxt "#31504"
 msgid "Planned"
 msgstr "Запланировано"
 
 #: /1080i/SkinSettings.xml
-msgctxt "#31505"
-msgid "Skin user login screen on startup"
-msgstr "Меню выбора пользователя при старте темы"
-
-#: /1080i/SkinSettings.xml
 msgctxt "#31506"
 msgid "Individual skin user widget configurations"
 msgstr "Персональные настройки виджетов пользователя темы"
-
-#: /1080i/SkinSettings.xml
-msgctxt "#31507"
-msgid "pseudo profiles"
-msgstr "пседо-профили"
 
 #: /1080i/Custom_1195_SkinUserLoginScreen.xml
 msgctxt "#31508"
@@ -2080,11 +1954,6 @@ msgctxt "#31537"
 msgid "Edit submenu items"
 msgstr "Редактировать элементы подменю"
 
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31538"
-msgid "Customise viewtypes"
-msgstr "Настроить виды"
-
 #: /1080i/Includes_Items.xml
 msgctxt "#31539"
 msgid "Use online gallery"
@@ -2120,21 +1989,6 @@ msgctxt "#31545"
 msgid "Premiering"
 msgstr "Премьера"
 
-#: /1080i/Includes_Labels.xml
-msgctxt "#31547"
-msgid "Yesterday"
-msgstr "Вчера"
-
-#: /1080i/SkinSettings.xml
-msgctxt "#31550"
-msgid "Change the visibility level of skin settings."
-msgstr "Изменение уровня видимости настроек обложки."
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31552"
-msgid "Settings level"
-msgstr "Уровень настроек"
-
 #: /1080i/SkinSettings.xml
 msgctxt "#31554"
 msgid "Wall Poster"
@@ -2164,21 +2018,6 @@ msgstr "Ярко белый"
 msgctxt "#31563"
 msgid "Row Card"
 msgstr "Ряд карточек"
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31564"
-msgid "General appearance and widget layout customisations."
-msgstr "Общие настройки внешнего вида и расположения виджетов."
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31565"
-msgid "Detailed adjustments and additional hub customisations."
-msgstr "Детальная настройка и дополнительные настройки хаба."
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31566"
-msgid "Development tools and experimental options."
-msgstr "Инструменты разработки и экспериментальные возможности."
 
 #: /1080i/Custom_1116_Dialog_Shortcuts.xml
 msgctxt "#31567"

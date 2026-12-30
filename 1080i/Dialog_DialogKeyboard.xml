@@ -22,7 +22,6 @@
                         <include content="Part_HeadText">
                             <param name="id">311</param>
                         </include>
-                        <include>Part_CloseButton</include>
                     </control>
                     <control type="group">
                         <include>Size_Group_Body</include>
@@ -34,7 +33,7 @@
                                 <height>80</height>
                                 <width>keyboard_edit_w</width>
                                 <control type="image">
-                                    <texture colordiffuse="$VAR[Color_DialogBorder]" border="40">common/menu.png</texture>
+                                    <texture colordiffuse="dialog_fg_06" border="40">common/menu.png</texture>
                                     <visible>!Control.HasFocus(312)</visible>
                                 </control>
                                 <control type="image">
@@ -56,7 +55,7 @@
                                     <left>20</left>
                                     <right>20</right>
                                     <height>1</height>
-                                    <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
+                                    <texture colordiffuse="dialog_fg_06">common/white.png</texture>
                                 </control>
 
                                 <include content="Object_Control" description="Text Entry (Chinese)">
@@ -123,30 +122,37 @@
                     <control type="group">
                         <include>Size_Grouplist_Pad</include>
                         <control type="image">
-                            <top>100</top>
+                            <top>220</top>
                             <height>1</height>
-                            <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
+                            <texture colordiffuse="dialog_fg_06">common/white.png</texture>
                         </control>
                         <include content="List_DialogSelect">
                             <param name="id">3</param>
                             <param name="textcolor">dialog_fg</param>
                             <param name="control">list</param>
                             <param name="item_w">280</param>
+                            <param name="item_height">90</param>
+                            <param name="misc">10</param>
                             <param name="itemlayout_w">280</param>
                             <param name="itemlayout_include">Layout_DialogSimple</param>
                             <param name="orientation">vertical</param>
-                            <content>plugin://plugin.program.autocompletion?info=autocomplete&amp;&amp;id=$INFO[Control.GetLabel(312).index(1)]</content>
-                            <visible>!Control.IsViible(313)</visible>
-                            <visible>!Control.IsViible(314)</visible>
+                            <content>$VAR[DialogKeyboard_Suggestions_Path]</content>
+                            <visible>!Control.IsVisible(313)</visible>
+                            <visible>!Control.IsVisible(314)</visible>
                             <onup>9000</onup>
                             <onleft>8000</onleft>
-                            <top>120</top>
+                            <top>230</top>
+                            <bottom>-10</bottom>
                         </include>
                     </control>
                 </control>
             </control>
         </control>
     </include>
+
+    <variable name="DialogKeyboard_Suggestions_Path">
+        <value condition="System.AddonIsEnabled(plugin.program.autocompletion) + !Control.IsVisible(313) + !Control.IsVisible(314)">plugin://plugin.program.autocompletion?info=autocomplete&amp;&amp;id=$INFO[Control.GetLabel(312).index(1)]</value>
+    </variable>
 
     <include name="DialogKeyboard_Items">
         <definition>
@@ -164,8 +170,8 @@
             <orientation>horizontal</orientation>
             <itemgap>keyboard_pad</itemgap>
             <height>80</height>
-            <onright condition="!Integer.IsEqual(Container(3).NumItems,0)">3</onright>
-            <onright condition="Integer.IsEqual(Container(3).NumItems,0)">9000</onright>
+            <onright condition="Control.IsVisible(3) + !Integer.IsEqual(Container(3).NumItems,0)">3</onright>
+            <onright condition="!Control.IsVisible(3) | Integer.IsEqual(Container(3).NumItems,0)">9000</onright>
             <nested />
         </control>
     </include>

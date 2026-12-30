@@ -1,90 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 
-    <variable name="Label_Title_C7000">
-        <value condition="!String.IsEmpty(Container(7000).ListItem.TvShowTitle)">$INFO[Container(7000).ListItem.TvShowTitle]</value>
-        <value condition="!String.IsEmpty(Container(7000).ListItem.AlbumArtist) + [String.IsEqual(Container(7000).ListItem.DBType,song) | String.IsEqual(Container(7000).ListItem.DBType,album) | String.IsEqual(Container(7000).ListItem.DBType,musicvideo)]">$INFO[Container(7000).ListItem.AlbumArtist]</value>
-        <value condition="!String.IsEmpty(Container(7000).ListItem.Artist) + [String.IsEqual(Container(7000).ListItem.DBType,song) | String.IsEqual(Container(7000).ListItem.DBType,album) | String.IsEqual(Container(7000).ListItem.DBType,artist) | String.IsEqual(Container(7000).ListItem.DBType,musicvideo)]">$INFO[Container(7000).ListItem.Artist]</value>
-        <value condition="!String.IsEmpty(Container(7000).ListItem.Title)">$INFO[Container(7000).ListItem.Title]</value>
-        <value condition="!String.IsEmpty(Container(7000).ListItem.ChannelName)">$INFO[Container(7000).ListItem.ChannelName]</value>
-        <value condition="!String.IsEmpty(Container(7000).ListItem.ChannelNumberLabel)">$INFO[Container(7000).ListItem.ChannelNumberLabel]</value>
-        <value condition="!String.IsEmpty(Container(7000).ListItem.Label)">$INFO[Container(7000).ListItem.Label]</value>
-    </variable>
-    <variable name="Label_Title_C11">
-        <value condition="!String.IsEmpty(Container(11).ListItem.TvShowTitle)">$INFO[Container(11).ListItem.TvShowTitle]</value>
-        <value condition="!String.IsEmpty(Container(11).ListItem.AlbumArtist) + [String.IsEqual(Container(11).ListItem.DBType,song) | String.IsEqual(Container(11).ListItem.DBType,album) | String.IsEqual(Container(11).ListItem.DBType,musicvideo)]">$INFO[Container(11).ListItem.AlbumArtist]</value>
-        <value condition="!String.IsEmpty(Container(11).ListItem.Artist) + [String.IsEqual(Container(11).ListItem.DBType,song) | String.IsEqual(Container(11).ListItem.DBType,album) | String.IsEqual(Container(11).ListItem.DBType,artist) | String.IsEqual(Container(11).ListItem.DBType,musicvideo)]">$INFO[Container(11).ListItem.Artist]</value>
-        <value condition="!String.IsEmpty(Container(11).ListItem.Title)">$INFO[Container(11).ListItem.Title]</value>
-        <value condition="!String.IsEmpty(Container(11).ListItem.ChannelName)">$INFO[Container(11).ListItem.ChannelName]</value>
-        <value condition="!String.IsEmpty(Container(11).ListItem.ChannelNumberLabel)">$INFO[Container(11).ListItem.ChannelNumberLabel]</value>
-        <value condition="!String.IsEmpty(Container(11).ListItem.Label)">$INFO[Container(11).ListItem.Label]</value>
-    </variable>
-    <variable name="Label_Title_C450">
-        <value condition="!String.IsEmpty(Container(450).ListItem.TvShowTitle)">$INFO[Container(450).ListItem.TvShowTitle]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.AlbumArtist) + [String.IsEqual(Container(450).ListItem.DBType,song) | String.IsEqual(Container(450).ListItem.DBType,album) | String.IsEqual(Container(450).ListItem.DBType,musicvideo)]">$INFO[Container(450).ListItem.AlbumArtist]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Artist) + [String.IsEqual(Container(450).ListItem.DBType,song) | String.IsEqual(Container(450).ListItem.DBType,album) | String.IsEqual(Container(450).ListItem.DBType,artist) | String.IsEqual(Container(450).ListItem.DBType,musicvideo)]">$INFO[Container(450).ListItem.Artist]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Title)">$INFO[Container(450).ListItem.Title]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.ChannelName)">$INFO[Container(450).ListItem.ChannelName]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.ChannelNumberLabel)">$INFO[Container(450).ListItem.ChannelNumberLabel]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Label)">$INFO[Container(450).ListItem.Label]</value>
-    </variable>
-    <variable name="Label_Title">
-        <value condition="!String.IsEmpty(ListItem.TvShowTitle)">$INFO[ListItem.TvShowTitle]</value>
-        <value condition="!String.IsEmpty(ListItem.AlbumArtist) + [String.IsEqual(ListItem.DBType,song) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,musicvideo)]">$INFO[ListItem.AlbumArtist]</value>
-        <value condition="!String.IsEmpty(ListItem.Artist) + [String.IsEqual(ListItem.DBType,song) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,musicvideo)]">$INFO[ListItem.Artist]</value>
-        <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
-        <value condition="!String.IsEmpty(ListItem.ChannelName)">$INFO[ListItem.ChannelName]</value>
-        <value condition="!String.IsEmpty(ListItem.ChannelNumberLabel)">$INFO[ListItem.ChannelNumberLabel]</value>
-        <value condition="!String.IsEmpty(ListItem.Label)">$INFO[ListItem.Label]</value>
-    </variable>
-    <variable name="Label_Title_Container">
-        <value condition="!String.IsEmpty(Container.ListItem.TvShowTitle)">$INFO[Container.ListItem.TvShowTitle]</value>
-        <value condition="!String.IsEmpty(Container.ListItem.AlbumArtist) + [String.IsEqual(Container.ListItem.DBType,song) | String.IsEqual(Container.ListItem.DBType,album) | String.IsEqual(Container.ListItem.DBType,musicvideo)]">$INFO[Container.ListItem.AlbumArtist]</value>
-        <value condition="!String.IsEmpty(Container.ListItem.Artist) + [String.IsEqual(Container.ListItem.DBType,song) | String.IsEqual(Container.ListItem.DBType,album) | String.IsEqual(Container.ListItem.DBType,artist) | String.IsEqual(Container.ListItem.DBType,musicvideo)]">$INFO[Container.ListItem.Artist]</value>
-        <value condition="!String.IsEmpty(Container.ListItem.Title)">$INFO[Container.ListItem.Title]</value>
-        <value condition="!String.IsEmpty(Container.ListItem.ChannelName)">$INFO[Container.ListItem.ChannelName]</value>
-        <value condition="!String.IsEmpty(Container.ListItem.ChannelNumberLabel)">$INFO[Container.ListItem.ChannelNumberLabel]</value>
-        <value condition="!String.IsEmpty(Container.ListItem.Label)">$INFO[Container.ListItem.Label]</value>
-    </variable>
-    <variable name="Label_Plot_Episode_C7000">
-        <value condition="!String.IsEqual(Container(7000).ListItem.DBType,episode) | String.IsEmpty(Container(7000).ListItem.Season) | String.IsEmpty(Container(7000).ListItem.Episode)"/>
-        <value condition="!Integer.IsLess(Container(7000).ListItem.Episode,10)">$INFO[Container(7000).ListItem.Season]$INFO[Container(7000).ListItem.Episode,x,]$INFO[Container(7000).ListItem.Title,. ,]</value>
-        <value condition="True">$INFO[Container(7000).ListItem.Season]$INFO[Container(7000).ListItem.Episode,x0,]$INFO[Container(7000).ListItem.Title,. ,]</value>
-    </variable>
-    <variable name="Label_Plot_Episode_C450">
-        <value condition="!String.IsEqual(Container(450).ListItem.DBType,episode) | String.IsEmpty(Container(450).ListItem.Season) | String.IsEmpty(Container(450).ListItem.Episode)"/>
-        <value condition="!Integer.IsLess(Container(450).ListItem.Episode,10)">$INFO[Container(450).ListItem.Season]$INFO[Container(450).ListItem.Episode,x,]$INFO[Container(450).ListItem.Title,. ,]</value>
-        <value condition="True">$INFO[Container(450).ListItem.Season]$INFO[Container(450).ListItem.Episode,x0,]$INFO[Container(450).ListItem.Title,. ,]</value>
-    </variable>
-    <variable name="Label_Plot_Episode">
-        <value condition="!String.IsEqual(ListItem.DBType,episode) | String.IsEmpty(ListItem.Season) | String.IsEmpty(ListItem.Episode)"/>
-        <value condition="!Integer.IsLess(ListItem.Episode,10)">$INFO[ListItem.Season]$INFO[ListItem.Episode,x,]$INFO[ListItem.Title,. ,]</value>
-        <value condition="True">$INFO[ListItem.Season]$INFO[ListItem.Episode,x0,]$INFO[ListItem.Title,. ,]</value>
-    </variable>
-    <variable name="Label_Plot_Episode_Container">
-        <value condition="!String.IsEqual(Container.ListItem.DBType,episode) | String.IsEmpty(Container.ListItem.Season) | String.IsEmpty(Container.ListItem.Episode)"/>
-        <value condition="!Integer.IsLess(Container.ListItem.Episode,10)">$INFO[Container.ListItem.Season]$INFO[Container.ListItem.Episode,x,]$INFO[Container.ListItem.Title,. ,]</value>
-        <value condition="True">$INFO[Container.ListItem.Season]$INFO[Container.ListItem.Episode,x0,]$INFO[Container.ListItem.Title,. ,]</value>
-    </variable>
     <variable name="Label_Plot_Episode_Number_C7000">
         <value condition="!String.IsEqual(Container(7000).ListItem.DBType,episode) | String.IsEmpty(Container(7000).ListItem.Season) | String.IsEmpty(Container(7000).ListItem.Episode)"/>
         <value condition="!Integer.IsLess(Container(7000).ListItem.Episode,10)">$INFO[Container(7000).ListItem.Season]$INFO[Container(7000).ListItem.Episode,x,]</value>
         <value condition="True">$INFO[Container(7000).ListItem.Season]$INFO[Container(7000).ListItem.Episode,x0,]</value>
     </variable>
-    <variable name="Label_Plot_Episode_Number_C450">
-        <value condition="!String.IsEqual(Container(450).ListItem.DBType,episode) | String.IsEmpty(Container(450).ListItem.Season) | String.IsEmpty(Container(450).ListItem.Episode)"/>
-        <value condition="!Integer.IsLess(Container(450).ListItem.Episode,10)">$INFO[Container(450).ListItem.Season]$INFO[Container(450).ListItem.Episode,x,]</value>
-        <value condition="True">$INFO[Container(450).ListItem.Season]$INFO[Container(450).ListItem.Episode,x0,]</value>
-    </variable>
     <variable name="Label_Plot_Episode_Number">
         <value condition="!String.IsEqual(ListItem.DBType,episode) | String.IsEmpty(ListItem.Season) | String.IsEmpty(ListItem.Episode)"/>
         <value condition="!Integer.IsLess(ListItem.Episode,10)">$INFO[ListItem.Season]$INFO[ListItem.Episode,x,]</value>
         <value condition="True">$INFO[ListItem.Season]$INFO[ListItem.Episode,x0,]</value>
-    </variable>
-    <variable name="Label_Plot_Episode_Number_Container">
-        <value condition="!String.IsEqual(Container.ListItem.DBType,episode) | String.IsEmpty(Container.ListItem.Season) | String.IsEmpty(Container.ListItem.Episode)"/>
-        <value condition="!Integer.IsLess(Container.ListItem.Episode,10)">$INFO[Container.ListItem.Season]$INFO[Container.ListItem.Episode,x,]</value>
-        <value condition="True">$INFO[Container.ListItem.Season]$INFO[Container.ListItem.Episode,x0,]</value>
     </variable>
     <variable name="Label_Plot_Episode_Number_LIA_C450_0">
         <value condition="!String.IsEqual(Container(450).ListItemAbsolute(0).DBType,episode) | String.IsEmpty(Container(450).ListItemAbsolute(0).Season) | String.IsEmpty(Container(450).ListItemAbsolute(0).Episode)"/>
@@ -641,13 +566,6 @@
         <value condition="!String.IsEmpty(Container.ListItem.AddonDescription)">$INFO[Container.ListItem.AddonDescription]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Property(biography))">$INFO[Container.ListItem.Property(biography)]</value>
     </variable>
-    <variable name="Label_Landscape_Plot_C450">
-        <value condition="!String.IsEmpty(Container(450).ListItem.Property(Album_Description))">$INFO[Container(450).ListItem.Property(Album_Description)]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Property(Artist_Description))">$INFO[Container(450).ListItem.Property(Artist_Description)]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.AddonDescription)">$INFO[Container(450).ListItem.AddonDescription]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Plot)">$INFO[Container(450).ListItem.Plot]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Property(biography))">$INFO[Container(450).ListItem.Property(biography)]</value>
-    </variable>
     <variable name="Label_Landscape_Plot">
         <value condition="!String.IsEmpty(ListItem.Property(Album_Description))">$INFO[ListItem.Property(Album_Description)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(Artist_Description))">$INFO[ListItem.Property(Artist_Description)]</value>
@@ -655,47 +573,34 @@
         <value condition="!String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
         <value condition="!String.IsEmpty(ListItem.Property(biography))">$INFO[ListItem.Property(biography)]</value>
     </variable>
-    <variable name="Label_Landscape_Lower_C450">
-        <value condition="!String.IsEmpty(Container(450).ListItem.Property(job))">$INFO[Container(450).ListItem.Property(job)]$INFO[Container(450).ListItem.Property(episodes), (,)]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Property(role))">$INFO[Container(450).ListItem.Property(role)]$INFO[Container(450).ListItem.Property(episodes), (,)]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Property(character))">$INFO[Container(450).ListItem.Property(character)]$INFO[Container(450).ListItem.Property(episodes), (,)]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Property(department))">$INFO[Container(450).ListItem.Property(department)]$INFO[Container(450).ListItem.Property(episodes), (,)]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.ChannelNumberLabel) + !String.IsEmpty(Container(450).ListItem.Title) + !String.IsEqual(Container(450).ListItem.Title,Container(450).ListItem.Label)">$INFO[Container(450).ListItem.Title]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.ChannelNumberLabel) + !String.IsEmpty(Container(450).ListItem.ChannelName)">$INFO[Container(450).ListItem.ChannelName]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.TvShowTitle) + !String.IsEqual(Container(450).ListItem.Title,Container(450).ListItem.TVShowTitle) + !String.IsEqual(Container(450).ListItem.DBType,tvshow)">$INFO[Container(450).ListItem.TvShowTitle]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.AlbumArtist) + !String.IsEqual(Container(450).ListItem.Title,Container(450).ListItem.AlbumArtist) + !String.IsEqual(Container(450).ListItem.DBType,artist)">$INFO[Container(450).ListItem.AlbumArtist]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Artist) + !String.IsEqual(Container(450).ListItem.Title,Container(450).ListItem.Artist) + !String.IsEqual(Container(450).ListItem.DBType,artist)">$INFO[Container(450).ListItem.Artist]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Genre)">$INFO[Container(450).ListItem.Genre]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Premiered)">$INFO[Container(450).ListItem.Premiered]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.PictureResolution)">$INFO[Container(450).ListItem.PictureResolution]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Label2)">$INFO[Container(450).ListItem.Label2]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Date)">$INFO[Container(450).ListItem.Date]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.AddonType)">$INFO[Container(450).ListItem.AddonType]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.AddonVersion)">$INFO[Container(450).ListItem.AddonVersion]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.DBType)">$INFO[Container(450).ListItem.DBType,[CAPITALIZE],[/CAPITALIZE]]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.Property(widget))">$INFO[Container(450).ListItem.Property(widget)]</value>
-        <value condition="!String.IsEmpty(Container(450).ListItem.ChannelNumberLabel)">$LOCALIZE[19029]</value>
-        <value condition="Container(450).ListItem.IsFolder">$LOCALIZE[19076]</value>
-        <value condition="True">$LOCALIZE[31025]</value>
-    </variable>
     <variable name="Label_Landscape_Lower">
         <value condition="!String.IsEmpty(ListItem.Property(job))">$INFO[ListItem.Property(job)]$INFO[ListItem.Property(episodes), (,)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(role))">$INFO[ListItem.Property(role)]$INFO[ListItem.Property(episodes), (,)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(character))">$INFO[ListItem.Property(character)]$INFO[ListItem.Property(episodes), (,)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(department))">$INFO[ListItem.Property(department)]$INFO[ListItem.Property(episodes), (,)]</value>
+        <value condition="ListItem.IsCollection">$LOCALIZE[31236]</value>
+        <value condition="$EXP[Exp_ListItem_HasSublineGenre]">$INFO[ListItem.Genre]</value>
         <value condition="!String.IsEmpty(ListItem.ChannelNumberLabel) + !String.IsEmpty(ListItem.Title) + !String.IsEqual(ListItem.Title,ListItem.Label)">$INFO[ListItem.Title]</value>
         <value condition="!String.IsEmpty(ListItem.ChannelNumberLabel) + !String.IsEmpty(ListItem.ChannelName)">$INFO[ListItem.ChannelName]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.TvShowTitle)">$INFO[ListItem.TvShowTitle]</value>
+        <value condition="[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)] + !String.IsEmpty(ListItem.Director)">$INFO[ListItem.Director]</value>
+        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.Property(totalepisodes)) + !String.IsEmpty(ListItem.Property(watchedepisodes))">$INFO[ListItem.Property(watchedepisodes),, $LOCALIZE[1443] ]$INFO[ListItem.Property(totalepisodes),, $LOCALIZE[16102]]</value>
+        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.Episode)">$INFO[ListItem.Episode,, $LOCALIZE[20453]]</value>
         <value condition="!String.IsEmpty(ListItem.TvShowTitle) + !String.IsEqual(ListItem.Title,ListItem.TVShowTitle) + !String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.TvShowTitle]</value>
-        <value condition="!String.IsEmpty(ListItem.AlbumArtist) + !String.IsEqual(ListItem.Title,ListItem.AlbumArtist) + !String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.AlbumArtist]</value>
+        <value condition="!String.IsEmpty(ListItem.AlbumArtist) + !String.IsEqual(ListItem.Title,ListItem.AlbumArtist) + String.IsEqual(ListItem.DBType,album)">$INFO[ListItem.AlbumArtist]</value>
         <value condition="!String.IsEmpty(ListItem.Artist) + !String.IsEqual(ListItem.Title,ListItem.Artist) + !String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.Artist]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(Artist_Genre))">$INFO[ListItem.Property(Artist_Genre)]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(Artist_YearsActive))">$INFO[ListItem.Property(Artist_YearsActive)]</value>
+        <value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>
         <value condition="!String.IsEmpty(ListItem.Genre)">$INFO[ListItem.Genre]</value>
+        <value condition="!String.IsEmpty(ListItem.Studio)">$INFO[ListItem.Studio]</value>
         <value condition="!String.IsEmpty(ListItem.Premiered)">$INFO[ListItem.Premiered]</value>
         <value condition="!String.IsEmpty(ListItem.PictureResolution)">$INFO[ListItem.PictureResolution]</value>
-        <value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>
         <value condition="!String.IsEmpty(ListItem.Date)">$INFO[ListItem.Date]</value>
         <value condition="!String.IsEmpty(ListItem.AddonType)">$INFO[ListItem.AddonType]</value>
         <value condition="!String.IsEmpty(ListItem.AddonVersion)">$INFO[ListItem.AddonVersion]</value>
-        <value condition="!String.IsEmpty(ListItem.DBType)">$INFO[ListItem.DBType,[CAPITALIZE],[/CAPITALIZE]]</value>
+        <value condition="!String.IsEmpty(ListItem.DBType)">$INFO[ListItem.DBType]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(DBType))">$INFO[ListItem.Property(DBType)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(widget))">$INFO[ListItem.Property(widget)]</value>
         <value condition="!String.IsEmpty(ListItem.ChannelNumberLabel)">$LOCALIZE[19029]</value>
         <value condition="ListItem.IsFolder">$LOCALIZE[19076]</value>

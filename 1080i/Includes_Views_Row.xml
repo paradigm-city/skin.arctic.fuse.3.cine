@@ -61,7 +61,34 @@
         </include>
     </include>
 
+    <!-- Flyer Row -->
+    <include name="View_506_Flyer_Row">
+        <include content="View_Row_Include">
+            <param name="id">506</param>
+            <param name="include">List_Flyer_Row</param>
+            <param name="viewtype_label">$LOCALIZE[31156]</param>
+            <param name="visible">$EXP[Exp_View_506]</param>
+        </include>
+    </include>
 
+    <include name="View_507_Cover_Row">
+        <include content="View_Row_Include">
+            <param name="id">507</param>
+            <param name="include">List_Cover_Row</param>
+            <param name="viewtype_label">$LOCALIZE[31278]</param>
+            <param name="visible">$EXP[Exp_View_507]</param>
+        </include>
+    </include>
+
+    <!-- Disc Row -->
+    <include name="View_508_Disc_Row">
+        <include content="View_Row_Include">
+            <param name="id">508</param>
+            <param name="include">List_Disc_Row</param>
+            <param name="viewtype_label">$LOCALIZE[31137]</param>
+            <param name="visible">$EXP[Exp_View_508]</param>
+        </include>
+    </include>
 
     <!-- Row Template View -->
     <include name="View_Row_Include">

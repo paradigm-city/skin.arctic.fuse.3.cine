@@ -13,53 +13,68 @@
         </include>
         <include>DialogSettings_Button_Templates</include>
         <include content="Part_Dim_Overlay">
-            <param name="visible">!Window.IsVisible(DialogSlider.xml)</param>
+            <param name="visible">!Window.IsVisible(DialogSlider.xml) + !$EXP[Exp_DialogSettings_SliderOnly]</param>
         </include>
-        <control type="group">
-            <visible>!Window.IsVisible(DialogSlider.xml)</visible>
-            <include>Dimension_DialogHugeMenu</include>
-            <include>Animation_BounceIn_Dialog</include>
-            <include content="Part_Background_Panel">
-                <param name="dialog_size">Dimension_DialogHugeMenu</param>
-            </include>
+        <include>DialogSettings_Main</include>
+    </include>
+
+    <include name="DialogSettings_Main">
+        <param name="items">DialogSettings_Items</param>
+        <param name="visible">!Window.IsVisible(DialogSlider.xml)</param>
+        <param name="grouplist_id">5</param>
+        <param name="header_id">2</param>
+        <param name="has_itemline">false</param>
+        <definition>
             <control type="group">
-                <!-- Content -->
-                <control type="group" id="8000">
-                    <include>Size_Dialog_Pad</include>
-                    <!-- Left -->
-                    <control type="group">
-                        <include>Size_LeftGroup_Main</include>
+                <visible>$PARAM[visible]</visible>
+                <!-- Faded out rather than not visible, as SkinVariables focuses the setting before its slider opens -->
+                <animation effect="fade" start="100" end="0" time="0" condition="$EXP[Exp_DialogSettings_SliderOnly]">Conditional</animation>
+                <include>Dimension_DialogHugeMenu</include>
+                <include>Animation_BounceIn_Dialog</include>
+                <include content="Part_Background_Panel">
+                    <param name="dialog_size">Dimension_DialogHugeMenu</param>
+                </include>
+                <control type="group">
+                    <!-- Content -->
+                    <control type="group" id="8000">
+                        <include>Size_Dialog_Pad</include>
+                        <!-- Left -->
                         <control type="group">
-                            <include>Size_Group_Head</include>
-                            <include content="Part_HeadText">
-                                <param name="id">2</param>
-                            </include>
-                            <include>Part_Line</include>
-                            <include>Part_CloseButton</include>
-                        </control>
-                        <control type="group">
-                            <include>Size_Group_Body</include>
-                            <control type="grouplist" id="5">
-                                <onright>61</onright>
-                                <pagecontrol>61</pagecontrol>
-                                <include>Size_Grouplist_Pad</include>
+                            <include>Size_LeftGroup_Main</include>
+                            <control type="group">
+                                <include>Size_Group_Head</include>
+                                <include content="Part_HeadText">
+                                    <param name="id">$PARAM[header_id]</param>
+                                </include>
+                                <include condition="![$PARAM[has_itemline]]">Part_Line</include>
+                                <include content="Part_ItemLine" condition="$PARAM[has_itemline]">
+                                    <param name="label">$PARAM[itemline_label]</param>
+                                </include>
                             </control>
-                            <include content="Part_Scrollbar_Max">
-                                <param name="id">61</param>
-                                <param name="inset">false</param>
-                                <onleft>5</onleft>
-                                <onright>9000</onright>
-                            </include>
+                            <control type="group">
+                                <include>Size_Group_Body</include>
+                                <control type="grouplist" id="$PARAM[grouplist_id]">
+                                    <onright>61</onright>
+                                    <pagecontrol>61</pagecontrol>
+                                    <include>Size_Grouplist_Pad</include>
+                                </control>
+                                <include content="Part_Scrollbar_Max">
+                                    <param name="id">61</param>
+                                    <param name="inset">false</param>
+                                    <onleft>$PARAM[grouplist_id]</onleft>
+                                    <onright>9000</onright>
+                                </include>
+                            </control>
                         </control>
+                        <!-- Right -->
+                        <include content="Part_Button_Grouplist">
+                            <param name="onleft">61</param>
+                            <param name="items">$PARAM[items]</param>
+                        </include>
                     </control>
-                    <!-- Right -->
-                    <include content="Part_Button_Grouplist">
-                        <param name="onleft">61</param>
-                        <param name="items">DialogSettings_Items</param>
-                    </include>
                 </control>
             </control>
-        </control>
+        </definition>
     </include>
 
     <include name="DialogAddonSettings">
@@ -98,12 +113,11 @@
                         <include>Size_Group_Head</include>
                         <include content="Part_HeadText">
                             <param name="id">9999</param>
-                            <param name="label">$LOCALIZE[33063]</param>
+                            <param name="label">$LOCALIZE[31150]</param>
                             <param name="right">constant_dialog_pad</param>
                         </include>
                         <include content="Part_ItemPage">
                             <param name="id">3</param>
-                            <param name="items_label">$LOCALIZE[31150]</param>
                         </include>
                     </control>
                     <control type="group">
@@ -127,7 +141,6 @@
                         <include content="Part_ItemPage">
                             <param name="id">5</param>
                         </include>
-                        <include>Part_CloseButton</include>
                     </control>
                     <control type="group">
                         <include>Size_Group_Body</include>
@@ -162,65 +175,105 @@
         </control>
     </include>
 
-    <!-- Button Definitions -->
+    <!-- Focus textures and colours that drop to the unfocused look while DialogSlider is open -->
+    <include name="DialogSettings_Button_SliderFocus">
+        <include content="Texture_FocusStyle">
+            <param name="include">Object_TextureFocus</param>
+            <param name="colordiffuse">$VAR[ColorDialogSettingsFocus]</param>
+        </include>
+        <focusedcolor>$VAR[ColorDialogSettingsFocusText]</focusedcolor>
+        <textureradioonfocus colordiffuse="$VAR[ColorDialogSettingsFocusText]">buttons/check-on.png</textureradioonfocus>
+        <textureradioofffocus colordiffuse="$VAR[ColorDialogSettingsFocusText]">buttons/check-off.png</textureradioofffocus>
+        <textureupfocus flipy="true" colordiffuse="$VAR[ColorDialogSettingsFocusArrow]">buttons/triangle-down.png</textureupfocus>
+        <texturedownfocus colordiffuse="$VAR[ColorDialogSettingsFocusArrow]">buttons/triangle-down.png</texturedownfocus>
+        <include content="Texture_Slider_NibFocus">
+            <param name="colordiffuse">$VAR[ColorDialogSettingsFocusNib]</param>
+        </include>
+    </include>
+
+    <!-- Button Definitions. fg and fill: the dialog colours, or main_fg and main_fg_12 over fullscreen video. slider_focus: hide the focus look under DialogSlider -->
     <include name="DialogSettings_Button_Templates">
-        <include content="Settings_Button">
-            <param name="id">7</param>
-            <param name="control">button</param>
-            <param name="dialog">true</param>
-            <description>Default Setting Button</description>
-        </include>
+        <param name="fg">dialog_fg</param>
+        <param name="fill">dialog_fg_06</param>
+        <param name="slider_focus">false</param>
+        <definition>
+            <include content="Settings_Button">
+                <param name="id">7</param>
+                <param name="control">button</param>
+                <param name="dialog">true</param>
+                <param name="fg">$PARAM[fg]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <include condition="$PARAM[slider_focus]">DialogSettings_Button_SliderFocus</include>
+                <description>Default Setting Button</description>
+            </include>
 
-        <include content="Settings_Button">
-            <param name="id">8</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <description>Default Setting Button</description>
-        </include>
+            <include content="Settings_Button">
+                <param name="id">8</param>
+                <param name="control">radiobutton</param>
+                <param name="dialog">true</param>
+                <param name="fg">$PARAM[fg]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <include condition="$PARAM[slider_focus]">DialogSettings_Button_SliderFocus</include>
+                <description>Default Setting Button</description>
+            </include>
 
-        <include content="Settings_Button">
-            <param name="id">9</param>
-            <param name="control">spincontrolex</param>
-            <param name="dialog">true</param>
-            <description>Default Setting Button</description>
-        </include>
+            <include content="Settings_Button">
+                <param name="id">9</param>
+                <param name="control">spincontrolex</param>
+                <param name="dialog">true</param>
+                <param name="fg">$PARAM[fg]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <include condition="$PARAM[slider_focus]">DialogSettings_Button_SliderFocus</include>
+                <description>Default Setting Button</description>
+            </include>
 
-        <control type="image" id="11">
-            <visible>false</visible>
-        </control>
+            <control type="image" id="11">
+                <visible>false</visible>
+            </control>
 
-        <control type="label" id="6">
-            <visible>false</visible>
-        </control>
+            <control type="label" id="6">
+                <visible>false</visible>
+            </control>
 
-        <include content="Settings_Button">
-            <param name="id">12</param>
-            <param name="control">edit</param>
-            <param name="dialog">true</param>
-            <description>Default Setting Button</description>
-        </include>
+            <include content="Settings_Button">
+                <param name="id">12</param>
+                <param name="control">edit</param>
+                <param name="dialog">true</param>
+                <param name="fg">$PARAM[fg]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <include condition="$PARAM[slider_focus]">DialogSettings_Button_SliderFocus</include>
+                <description>Default Setting Button</description>
+            </include>
 
-        <include content="Settings_Button">
-            <param name="id">13</param>
-            <param name="control">sliderex</param>
-            <param name="dialog">true</param>
-            <description>Default Setting Button</description>
-            <textwidth>settings_slider_text_w</textwidth>
-        </include>
+            <include content="Settings_Button">
+                <param name="id">13</param>
+                <param name="control">sliderex</param>
+                <param name="dialog">true</param>
+                <param name="fg">$PARAM[fg]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <include condition="$PARAM[slider_focus]">DialogSettings_Button_SliderFocus</include>
+                <description>Default Setting Button</description>
+                <textwidth>settings_slider_text_w</textwidth>
+            </include>
 
-        <include content="Settings_Label">
-            <param name="id">14</param>
-            <param name="control">label</param>
-            <param name="dialog">true</param>
-            <description>Default Setting Label</description>
-        </include>
+            <include content="Settings_Label">
+                <param name="id">14</param>
+                <param name="control">label</param>
+                <param name="dialog">true</param>
+                <param name="fg">$PARAM[fg]</param>
+                <description>Default Setting Label</description>
+            </include>
 
-        <include content="Settings_Button">
-            <param name="id">15</param>
-            <param name="control">colorbutton</param>
-            <param name="dialog">true</param>
-            <description>Default Setting Button</description>
-        </include>
+            <include content="Settings_Button">
+                <param name="id">15</param>
+                <param name="control">colorbutton</param>
+                <param name="dialog">true</param>
+                <param name="fg">$PARAM[fg]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <include condition="$PARAM[slider_focus]">DialogSettings_Button_SliderFocus</include>
+                <description>Default Setting Button</description>
+            </include>
+        </definition>
     </include>
 
     <!-- Items -->

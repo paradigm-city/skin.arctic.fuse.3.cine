@@ -21,7 +21,6 @@
         <param name="flixart_size_w">flixart_size_w</param>
         <param name="flixart_size_h">flixart_size_h</param>
         <param name="right">0</param>
-        <param name="diffuse">diffuse/flixart/flixart.png</param>
         <param name="aspectratio">scale</param>
         <param name="fadetime">background_fadetime</param>
         <definition>
@@ -32,10 +31,26 @@
                 <height>$PARAM[flixart_size_h]</height>
                 <width>$PARAM[flixart_size_w]</width>
                 <aspectratio scalediffuse="false" align="$PARAM[align]" aligny="$PARAM[aligny]">$PARAM[aspectratio]</aspectratio>
-                <texture background="true" diffuse="$PARAM[diffuse]">$VAR[Image_Foreground]</texture>
-                <animation effect="fade" start="100" end="0" reversible="false" time="300" condition="$EXP[Exp_BackgroundArtwork_IsHidden]">Conditional</animation>
-                <animation effect="fade" start="0" end="100" reversible="false" delay="300" time="background_fadetime" condition="!$EXP[Exp_BackgroundArtwork_IsHidden]">Conditional</animation>
-                <include>Background_NotVideo</include>
+                <include>Texture_FlixArt_Foreground</include>
+                <include>Background_FlixArt_Visibility</include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Background_FlixArt_Visibility">
+        <animation effect="fade" start="100" end="0" reversible="false" time="300" condition="$EXP[Exp_BackgroundArtwork_IsHidden]">Conditional</animation>
+        <animation effect="fade" start="0" end="100" reversible="false" delay="300" time="background_fadetime" condition="!$EXP[Exp_BackgroundArtwork_IsHidden]">Conditional</animation>
+        <include>Background_NotVideo</include>
+    </include>
+
+    <include name="Background_FlixArt_FullScreen">
+        <param name="fadetime">background_fadetime</param>
+        <definition>
+            <control type="image">
+                <fadetime>$PARAM[fadetime]</fadetime>
+                <aspectratio>scale</aspectratio>
+                <texture background="true">$VAR[Image_Foreground]</texture>
+                <include>Background_FlixArt_Visibility</include>
             </control>
         </definition>
     </include>
@@ -73,7 +88,7 @@
                 <height>flixart_size_h</height>
                 <fadetime>$PARAM[fadetime]</fadetime>
                 <aspectratio scalediffuse="false" align="right" aligny="top">keep</aspectratio>
-                <texture background="true" diffuse="diffuse/flixart/flixart.png">$VAR[Image_Foreground_Portrait]</texture>
+                <texture background="true" diffuse="diffuse/flixart/flixart_cine.png">$VAR[Image_Foreground_Portrait]</texture>
                 <visible>$EXP[Exp_BackgroundArtwork_IsThumbFallback]</visible>
                 <animation effect="fade" start="100" end="0" reversible="false" time="300" condition="$EXP[Exp_BackgroundArtwork_IsHidden]">Conditional</animation>
                 <animation effect="fade" start="0" end="100" reversible="false" delay="300" time="background_fadetime" condition="!$EXP[Exp_BackgroundArtwork_IsHidden]">Conditional</animation>
@@ -85,16 +100,18 @@
     <include name="Background_Artwork">
         <param name="fadetime">background_fadetime</param>
         <definition>
-            <include content="Background_FlixArt" condition="$EXP[Exp_TMDbHelper_IsBlur]">
-                <param name="fadetime">$PARAM[fadetime]</param>
-            </include>
-            <include content="Background_FlixArt" condition="!$EXP[Exp_TMDbHelper_IsBlur]">
-                <param name="fadetime">$PARAM[fadetime]</param>
-                <param name="diffuse">diffuse/flixart/flixart_new.png</param>
-            </include>
-            <include content="Background_FallbackPortrait" condition="$EXP[Exp_TMDbHelper_IsBlur]">
-                <param name="fadetime">$PARAM[fadetime]</param>
-            </include>
+            <control type="group">
+                <visible>!$EXP[Exp_FlixArt_IsOff]</visible>
+                <include content="Background_FlixArt_FullScreen" condition="Skin.String(Skin.FlixArt.Size,FullScreen)">
+                    <param name="fadetime">$PARAM[fadetime]</param>
+                </include>
+                <include content="Background_FlixArt" condition="!Skin.String(Skin.FlixArt.Size,FullScreen)">
+                    <param name="fadetime">$PARAM[fadetime]</param>
+                </include>
+                <include content="Background_FallbackPortrait" condition="$EXP[Exp_TMDbHelper_IsBlur]">
+                    <param name="fadetime">$PARAM[fadetime]</param>
+                </include>
+            </control>
         </definition>
     </include>
 
@@ -131,6 +148,41 @@
                 <include content="Background_Image" condition="!$EXP[Exp_TMDbHelper_IsBlur]">
                     <param name="fadetime">$PARAM[fadetime]</param>
                 </include>
+                <include content="Background_Colour" condition="!$EXP[Exp_TMDbHelper_IsBlur]">
+                    <param name="fadetime">$PARAM[fadetime]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Without blur: the screen in the colour of the fanart's top left corner. Without fanart it stays empty and the simple background shows -->
+    <include name="Background_Colour">
+        <include content="Object_Image_Pixel">
+            <param name="width">1920</param>
+            <param name="height">1080</param>
+            <param name="texture">$VAR[Image_Foreground]</param>
+            <param name="fallback" />
+            <param name="fadetime">$PARAM[fadetime]</param>
+            <left>0</left>
+            <visible>!$EXP[Exp_BackgroundArtwork_IsSimple]</visible>
+            <include content="Animation_Fade_In">
+                <param name="type">Visible</param>
+            </include>
+            <include content="Animation_Fade_Out">
+                <param name="type">Hidden</param>
+            </include>
+        </include>
+    </include>
+
+    <include name="Background_StartUp_Custom">
+        <param name="colordiffuse">main_back</param>
+        <definition>
+            <control type="multiimage">
+                <imagepath background="true" colordiffuse="$PARAM[colordiffuse]">$VAR[Image_StartUp]</imagepath>
+                <randomize>true</randomize>
+                <timeperimage>5000</timeperimage>
+                <fadetime>2000</fadetime>
+                <aspectratio>scale</aspectratio>
             </control>
         </definition>
     </include>
@@ -141,13 +193,10 @@
             <control type="image">
                 <texture colordiffuse="$VAR[ColorBackground]">common/white.png</texture>
             </control>
-            <control type="multiimage">
-                <imagepath colordiffuse="$PARAM[colordiffuse]">$VAR[Image_StartUp]</imagepath>
-                <randomize>true</randomize>
-                <timeperimage>5000</timeperimage>
-                <fadetime>2000</fadetime>
-                <aspectratio>scale</aspectratio>
-            </control>
+            <include content="Background_StartUp_Custom" condition="$EXP[Exp_StartUp_CustomImage]">
+                <param name="colordiffuse">$PARAM[colordiffuse]</param>
+            </include>
+            <include condition="!$EXP[Exp_StartUp_CustomImage]">Background_StartUp_SelectedScene</include>
         </definition>
     </include>
 
@@ -165,8 +214,9 @@
 
     <include name="Background_NotVideo">
         <param name="fade_end">0</param>
+        <param name="mod" />
         <definition>
-            <visible>$EXP[Exp_Video_IsNotPlaying]</visible>
+            <visible>$PARAM[mod]$EXP[Exp_Video_IsNotPlaying]</visible>
             <animation effect="fade" start="100" end="0" time="400" tween="sine" easing="in" reversible="false">Hidden</animation>
             <animation effect="fade" start="0" end="100" time="400" tween="sine" easing="in" reversible="false">Visible</animation>
         </definition>
@@ -187,6 +237,9 @@
 
     <include name="Background_Video">
         <control type="group">
+            <include content="Background_NotVideo">
+                <param name="mod">!</param>
+            </include>
             <description>On-screen videowindow for background video</description>
             <control type="videowindow">
                 <visible>!Window.IsVisible(1123)</visible>
@@ -195,42 +248,7 @@
                 <visible>!Window.IsVisible(1123)</visible>
             </control>
             <control type="image">
-                <texture colordiffuse="black">diffuse/flixart/flixart_invert.png</texture>
-            </control>
-        </control>
-    </include>
-
-    <include name="Background_Video_FlixArt">
-        <control type="group">
-            <description>On-screen videowindow for background video</description>
-            <control type="group">
-                <top>0</top>
-                <height>flixart_size_h</height>
-                <visible>![$EXP[Exp_Video_IsNotPlaying]]</visible>
-                <control type="videowindow">
-                    <right>0</right>
-                    <width>flixart_size_w</width>
-                    <visible>!Window.IsVisible(1123)</visible>
-                </control>
-                <control type="visualisation">
-                    <right>0</right>
-                    <width>flixart_size_w</width>
-                    <visible>!Window.IsVisible(1123)</visible>
-                </control>
-                <control type="image">
-                    <right>0</right>
-                    <width>flixart_size_w</width>
-                    <texture colordiffuse="black">diffuse/flixart/flixart_invert.png</texture>
-                </control>
-                <control type="image">
-                    <left>0</left>
-                    <right>flixart_size_w</right>
-                    <texture colordiffuse="black">common/white.png</texture>
-                </control>
-            </control>
-            <control type="image">
-                <top>flixart_size_h</top>
-                <texture colordiffuse="black">common/white.png</texture>
+                <texture colordiffuse="black">$VAR[Image_FlixArt_FullscreenInverse]</texture>
             </control>
         </control>
     </include>
@@ -259,10 +277,12 @@
     <include name="Background_Main_Overlay">
         <include condition="System.HasAddon(resource.images.arctic.waves)">Background_BusyLoader</include>
         <control type="image">
-            <texture colordiffuse="$VAR[ColorBackground]">special://skin/extras/backgrounds/overlay/combined_flixart.png</texture>
+            <right>-320</right>
+            <texture colordiffuse="$VAR[ColorBackground]" border="0,0,1912,0">special://skin/extras/backgrounds/overlay/combined_flixart.png</texture>
         </control>
         <control type="image">
-            <texture colordiffuse="$VAR[ColorBackground]">special://skin/extras/backgrounds/overlay/combined_overlay.png</texture>
+            <right>-320</right>
+            <texture colordiffuse="$VAR[ColorBackground]" border="0,0,1912,0">special://skin/extras/backgrounds/overlay/combined_overlay.png</texture>
 
             <visible>$EXP[Exp_BackgroundArtwork_IsOverlay]</visible>
 
@@ -277,7 +297,7 @@
 
     <include name="Background_SeasonalOverlay">
         <control type="image">
-            <texture background="true">special://skin/extras/backgrounds/holiday/$PARAM[file_path]</texture>
+            <texture>special://skin/extras/backgrounds/holiday/$PARAM[file_path]</texture>
             <aspectratio>stretch</aspectratio>
         </control>
     </include>

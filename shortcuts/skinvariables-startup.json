@@ -1,11 +1,13 @@
 {
     "infolabels": {
+        "palette_suffix": "$VAR[PaletteSuffix]",
         "StartupReplaceWindow": "Window(Home).Property(StartupReplaceWindow)",
-        "StartupWindow": "System.StartupWindow",
-        "VideoPath": "Skin.String(Startup.VideoPath)"
+        "StartupWindow": "System.StartupWindow"
     },
     "localize": {
-        "LocalizePVR": "31249"
+        "LocalizePVR": "31249",
+        "LocalizeInit": "31145",
+        "LocalizeHome": "10000"
     },
     "values": {
         "ReplaceWindowCommand": [
@@ -18,12 +20,63 @@
     },
     "actions": [
         [{
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Home.Type))"],
+            "value": "Skin.SetString(HomeSwitcher.Home.Type,Custom)"
+        }],
+        [{
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Home.Name))"],
+            "value": "Skin.SetString(HomeSwitcher.Home.Name,{LocalizeHome})"
+        }],
+        [{
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1101.Type))"],
+            "value": "Skin.SetString(HomeSwitcher.1101.Type,Custom)"
+        }],
+        [{
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1102.Type))"],
+            "value": "Skin.SetString(HomeSwitcher.1102.Type,Custom)"
+        }],
+        [{
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1103.Type))"],
+            "value": "Skin.SetString(HomeSwitcher.1103.Type,Custom)"
+        }],
+        [{
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1104.Type))"],
+            "value": "Skin.SetString(HomeSwitcher.1104.Type,Custom)"
+        }],
+        [{
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1106.Type))"],
+            "value": "Skin.SetString(HomeSwitcher.1106.Type,NextAired)"
+        }],
+        [{
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1107.Type))"],
+            "value": "Skin.SetString(HomeSwitcher.1107.Type,LiveTV)"
+        }],
+        [{
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1108.Type))"],
+            "value": "Skin.SetString(HomeSwitcher.1108.Type,Addons)"
+        }],
+        [{
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1109.Type))"],
+            "value": "Skin.SetString(HomeSwitcher.1109.Type,Custom)"
+        }],
+        [{
+            "rules": ["String.IsEmpty(Skin.String(Generic.Style))"],
+            "value": "Skin.SetString(Generic.Style,orbit)"
+        }],
+        [{
             "rules": [
-                "String.IsEmpty(Window.Property(ReloadDone))"],
+                "String.IsEmpty(Window(Home).Property(ReloadDone))"],
             "value": [
+                "SetProperty(SplashIsVisible,True,1198)",
+                [{
+                    "rules": ["Skin.HasSetting(Gradient.Enabled{palette_suffix})"],
+                    "value": "route=run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-gradient.json&use_rules=True&startup=true"
+                }],
+                "AlarmClock(SplashTimeOut,noop,00:59,silent)",
+                "SetProperty(InitStatus,{LocalizeInit},1198)",
                 [{
                     "rules": [
-                        "String.IsEmpty(Window.Property(ReloadDone))",
+                        "String.IsEmpty(Window(Home).Property(ReloadDone))",
                         "!Skin.HasSetting(DefaultConfig.InitDone)"],
                     "value": [
                         "Skin.SetBool(TMDbHelper.EnableData)",
@@ -32,11 +85,12 @@
                         "Skin.SetBool(TMDbHelper.Service)",
                         "Skin.SetString(Background.DialogImage,Adaptive)",
                         "Skin.SetString(Background.Image,special://skin/extras/backgrounds/blur/purple_blur.jpg)",
-                        "Skin.SetString(HomeSwitcher.1107.Toggle,true)",
                         "Skin.SetString(HomeSwitcher.Home.Shortcut.Path,ActivateWindow(1181))",
                         "Skin.SetString(HomeSwitcher.Home.Spotlight.Path,special://skin/extras/playlists/RandomMovies.xsp)",
                         "Skin.SetString(HomeSwitcher.Home.Spotlight.Target,videos)",
                         "Skin.SetString(HomeSwitcher.Home.Spotlight.Label,Random Movies)",
+                        "Skin.SetString(SetupWizard.WidgetGroup,library)",
+                        "Skin.SetBool(SetupWizard.Pending)",
                         "Skin.SetBool(DefaultConfig.InitDone)"
                     ]
                 }],
@@ -73,22 +127,6 @@
                     "value": "Skin.SetString(Navigation.OnBack,Parent)"
                 }],
                 [{
-                    "rules": ["String.IsEmpty(Skin.String(CustomRating.Movies.Item01))"],
-                    "value": "Skin.SetString(CustomRating.Movies.Item01,Trakt)"
-                }],
-                [{
-                    "rules": ["String.IsEmpty(Skin.String(CustomRating.Movies.Item02))"],
-                    "value": "Skin.SetString(CustomRating.Movies.Item02,Metacritic)"
-                }],
-                [{
-                    "rules": ["String.IsEmpty(Skin.String(CustomRating.TVShows.Item01))"],
-                    "value": "Skin.SetString(CustomRating.TVShows.Item01,Trakt)"
-                }],
-                [{
-                    "rules": ["String.IsEmpty(Skin.String(CustomRating.TVShows.Item02))"],
-                    "value": "Skin.SetString(CustomRating.TVShows.Item02,Metacritic)"
-                }],
-                [{
                     "rules": ["String.IsEmpty(Skin.String(DialogInfo.Movies.Item01))"],
                     "value": "Skin.SetString(DialogInfo.Movies.Item01,Trailer)"
                 }],
@@ -115,10 +153,6 @@
                 [{
                     "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Home.Mode))"],
                     "value": "Skin.SetString(HomeSwitcher.Home.Mode,Standard)"
-                }],
-                [{
-                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Mode))"],
-                    "value": "Skin.SetString(HomeSwitcher.Search.Mode,Combined)"
                 }],
                 [{
                     "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1101.Mode))"],
@@ -149,6 +183,50 @@
                     "value": "Skin.SetString(HomeSwitcher.1108.Mode,Wall)"
                 }],
                 [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1109.Mode))"],
+                    "value": "Skin.SetString(HomeSwitcher.1109.Mode,Standard)"
+                }],
+                [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Movie))"],
+                    "value": "Skin.SetString(HomeSwitcher.Search.Style.Movie,Poster)"
+                }],
+                [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Set))"],
+                    "value": "Skin.SetString(HomeSwitcher.Search.Style.Set,Poster)"
+                }],
+                [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.TVShow))"],
+                    "value": "Skin.SetString(HomeSwitcher.Search.Style.TVShow,Poster)"
+                }],
+                [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Season))"],
+                    "value": "Skin.SetString(HomeSwitcher.Search.Style.Season,Poster)"
+                }],
+                [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Episode))"],
+                    "value": "Skin.SetString(HomeSwitcher.Search.Style.Episode,Landscape)"
+                }],
+                [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.MusicVideo))"],
+                    "value": "Skin.SetString(HomeSwitcher.Search.Style.MusicVideo,Landscape)"
+                }],
+                [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Artist))"],
+                    "value": "Skin.SetString(HomeSwitcher.Search.Style.Artist,Square)"
+                }],
+                [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Album))"],
+                    "value": "Skin.SetString(HomeSwitcher.Search.Style.Album,Square)"
+                }],
+                [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Song))"],
+                    "value": "Skin.SetString(HomeSwitcher.Search.Style.Song,Square)"
+                }],
+                [{
+                    "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Default))"],
+                    "value": "Skin.SetString(HomeSwitcher.Search.Style.Default,Square)"
+                }],
+                [{
                     "rules": ["Skin.HasSetting(TMDbHelper.Service)"],
                     "value": "Skin.SetBool(TMDbHelper.EnableData)"
                 }],
@@ -157,10 +235,10 @@
             ]
         }],
 
-        "SetProperty(ReloadDone,1)",
+        "route=run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-longdate.json&use_rules=True",
         "SetProperty(ReloadDone,1,Home)",
 
-        "sleep=0.5",
+        "sleep=1.0",
         {
             "rules": [
                 "!Skin.HasSetting(Startup.DisableWaitForLoad)",
@@ -177,12 +255,6 @@
         {
             "rules": ["!Window.IsVisible(LoginScreen.xml)"],
             "value": "{ReplaceWindowCommand}"
-        },
-        {
-            "rules": ["{VideoPath}!="],
-            "value": [
-                "PlayMedia(\"{VideoPath}\")"
-            ]
         }
     ]
 }
