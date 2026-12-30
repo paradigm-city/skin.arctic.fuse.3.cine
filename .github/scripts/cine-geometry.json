@@ -1,5 +1,5 @@
 {
- "upstream": "39e23ebe948e60121f4180fc190ed72da96b6365",
+ "upstream": "76a39287e80708148006aef235f62c4692709d87",
  "sizes": {
   "1080i/Custom_1183_Header_Overlay.xml": {
    "": {
@@ -15,33 +15,13 @@
     "<param name=\"include_right\">true": 1
    }
   },
-  "1080i/Dialog_DialogSelect.xml": {
-   "DialogSelect_OSD_Actions": {
-    "<top>320": 1
+  "1080i/Dialog_DialogProcessInfo.xml": {
+   "Process_Details_Button #$PARAM[id]": {
+    "<bottom>210": 1,
+    "<top>240": 1
    },
-   "DialogSelect_OSD_List": {
-    "<bottom>360": 1,
-    "<top>320": 2,
-    "<width>osd_selectrow_w": 1
-   }
-  },
-  "1080i/Dialog_DialogSettings.xml": {
-   "DialogSettings_OSD_Heading": {
-    "<param name=\"top\">260": 1
-   },
-   "DialogSettings_OSD_List": {
-    "<top>320": 1
-   },
-   "DialogSettings_OSD_Spotlight": {
-    "<height>130": 1,
-    "<height>32": 1,
-    "<param name=\"bottom\">210": 1,
-    "<top>88": 1,
-    "<width>64": 1
-   },
-   "DialogSettings_OSD_Spotlight #$PARAM[id]": {
-    "<height>72": 1,
-    "<top>14": 1
+   "Process_Drawing": {
+    "<top>240": 1
    }
   },
   "1080i/Dialog_DialogSlider.xml": {
@@ -84,21 +64,6 @@
     "<bottom>16": 1
    }
   },
-  "1080i/Dialog_DialogSubtitles.xml": {
-   "DialogSubtitles_OSD": {
-    "<bottom>360": 1,
-    "<top>320": 1
-   },
-   "DialogSubtitles_OSD_Actions": {
-    "<top>320": 1
-   },
-   "DialogSubtitles_OSD_Heading": {
-    "<top>260": 1
-   },
-   "DialogSubtitles_OSD_List": {
-    "<top>320": 1
-   }
-  },
   "1080i/Includes_Background.xml": {
    "Background_FallbackPortrait": {
     "<height>flixart_size_h": 1,
@@ -124,7 +89,6 @@
     "<constant name=\"-osd_itemgap\">-30": 1,
     "<constant name=\"info_tag_offset_y\">-3": 1,
     "<constant name=\"osd_itemgap\">30": 1,
-    "<constant name=\"osd_selectrow_w\">800": 1,
     "<constant name=\"osd_streamrow_w\">680": 1
    }
   },
@@ -295,7 +259,7 @@
     "<height>64": 1
    },
    "OSD_Progress_BarControls": {
-    "<height>10": 1,
+    "<height>10": 3,
     "<height>6": 1
    },
    "OSD_Progress_BarControls #401": {
@@ -308,12 +272,6 @@
     "<left>-45": 1,
     "<right>-45": 1
    },
-   "OSD_Progress_BarControls #498": {
-    "<height>10": 1
-   },
-   "OSD_Progress_BarControls #499": {
-    "<height>10": 1
-   },
    "OSD_Progress_Details_Grouplist_Def": {
     "<bottom>182": 1
    },
@@ -324,10 +282,21 @@
    "OSD_Progress_Markers": {
     "<height>10": 1
    },
-   "OSD_Stream_Row": {
+   "OSD_Spotlight": {
+    "<bottom>210": 1,
+    "<height>130": 1,
+    "<height>32": 1,
+    "<top>88": 1
+   },
+   "OSD_Spotlight #$PARAM[id]": {
+    "<height>72": 1,
+    "<top>14": 1
+   },
+   "OSD_Stream_List": {
     "<bottom>360": 1,
     "<centerright>-52": 1,
     "<right>-32": 1,
+    "<top>260": 1,
     "<top>320": 2
    }
   },

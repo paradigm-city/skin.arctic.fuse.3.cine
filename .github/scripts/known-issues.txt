@@ -17,6 +17,3 @@ texture:special://skin/extras/backgrounds/pink_blur.jpg
 # Upstream translations
 po:language/resource.language.uk_ua/strings.po
 dup:string:hu_hu:31144
-
-# Upstream. Only used behind a condition that is false on Kodi 21
-kodi:map:1080i/Includes_Maps_MPAA.xml

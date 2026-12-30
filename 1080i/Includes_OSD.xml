@@ -359,26 +359,26 @@
         <param name="hint">&#9650;&#9660;  $LOCALIZE[424]</param>
         <definition>
             <control type="group">
-                <bottom>300</bottom>
-                <height>180</height>
+                <bottom>210</bottom>
+                <height>130</height>
                 <!-- <control type="image">
                     <top>0</top>
                     <right>0</right>
-                    <width>80</width>
+                    <width>64</width>
                     <height>2</height>
                     <texture colordiffuse="main_fg_30">common/white.png</texture>
                 </control> -->
                 <control type="label" id="$PARAM[id]">
-                    <top>20</top>
-                    <height>120</height>
+                    <top>14</top>
+                    <height>72</height>
                     <align>right</align>
-                    <font>font_title_midi</font>
+                    <font>font_title_main</font>
                     <textcolor>main_fg_100</textcolor>
                     <label>$PARAM[label]</label>
                 </control>
                 <control type="label">
-                    <top>120</top>
-                    <height>40</height>
+                    <top>88</top>
+                    <height>32</height>
                     <align>right</align>
                     <font>font_mini</font>
                     <textcolor>main_fg_70</textcolor>
@@ -390,7 +390,7 @@
 
     <!-- Floating list on the right with its item count above and the dialog's spotlight below, in the same place as the slider's. Goes in a group with view_pad either side.
          The list shows five rows. Shorter lists sit lower, so they always end just above the spotlight.
-         It overhangs by the rows' 40px text offset so their labels align with the spotlight.
+         It overhangs by the rows' 32px text offset so their labels align with the spotlight.
          Dialogs opened from an OSD button nest an onback to that button. Without it, back closes the dialog.
          Callers also nest onleft and onright: OSD_Stream_List_OnLeft and OSD_Stream_List_OnRight to switch to the next dialog's list, or noop -->
     <include name="OSD_Stream_List">
@@ -409,7 +409,7 @@
                     <param name="id">$PARAM[id]</param>
                     <param name="item_h">osd_streamrow_h</param>
                 </include>
-                <top>120</top>
+                <top>260</top>
                 <height>40</height>
                 <align>right</align>
                 <font>font_hint_bold</font>
@@ -434,9 +434,9 @@
                     <param name="id">$PARAM[id]</param>
                     <param name="item_h">osd_streamrow_h</param>
                 </include>
-                <right>-40</right>
+                <right>-32</right>
                 <width>osd_streamrow_w</width>
-                <top>180</top>
+                <top>320</top>
                 <height>400</height>
                 <focusposition>2</focusposition>
                 <movement>2</movement>
@@ -446,9 +446,9 @@
                 <nested />
             </include>
             <include content="Part_Scrollbar">
-                <top>180</top>
-                <bottom>500</bottom>
-                <centerright>-60</centerright>
+                <top>320</top>
+                <bottom>360</bottom>
+                <centerright>-52</centerright>
                 <texturesliderbar colordiffuse="main_fg_30" border="4">scrollbar/scrollv_line.png</texturesliderbar>
             </include>
             <include content="OSD_Spotlight">

@@ -3485,7 +3485,7 @@
                 </include>
 
                 <control type="group">
-                    <left>60</left>
+                    <left>48</left>
                     <width>0</width>
                     <visible>$EXP[Exp_StreamRow_IsStream]</visible>
                     <include content="Part_List_Checkmark" condition="$PARAM[selected]">
@@ -3500,21 +3500,21 @@
                     </include>
                 </control>
                 <control type="image">
-                    <left>90</left>
+                    <left>74</left>
                     <centertop>50%</centertop>
-                    <width>60</width>
-                    <height>40</height>
+                    <width>48</width>
+                    <height>32</height>
                     <aspectratio>keep</aspectratio>
                     <texture fallback="flags/color/language/unk.png">$INFO[ListItem.Property(language),flags/color/language/,.png]</texture>
                     <visible>$EXP[Exp_StreamRow_IsStream]</visible>
                 </control>
                 <control type="image">
                     <include condition="$PARAM[selected]">Color_SelectedImage</include>
-                    <left>40</left>
+                    <left>32</left>
                     <centertop>50%</centertop>
-                    <width>40</width>
-                    <height>40</height>
-                    <bordersize>-8</bordersize>
+                    <width>32</width>
+                    <height>32</height>
+                    <bordersize>-6</bordersize>
                     <aspectratio>keep</aspectratio>
                     <colordiffuse>main_fg_100</colordiffuse>
                     <texture>$INFO[ListItem.Icon]</texture>
@@ -3526,11 +3526,11 @@
                     <param name="label">$VAR[Label_StreamRow_Tags]</param>
                     <param name="selected">$PARAM[selected]</param>
                     <param name="align">right</param>
-                    <left>100</left>
-                    <right>40</right>
+                    <left>80</left>
+                    <right>32</right>
                     <include content="Layout_StreamRow_Text">
                         <param name="selected">$PARAM[selected]</param>
-                        <param name="left">60</param>
+                        <param name="left">56</param>
                         <param name="visible">$EXP[Exp_StreamRow_IsStream]</param>
                         <param name="no_detail">String.IsEmpty(ListItem.Label2)</param>
                     </include>

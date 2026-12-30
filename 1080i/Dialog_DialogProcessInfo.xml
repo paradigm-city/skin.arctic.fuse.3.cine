@@ -159,8 +159,8 @@
             <control type="button" id="$PARAM[id]">
                 <right>0</right>
                 <width>osd_streamrow_w</width>
-                <top>110</top>
-                <bottom>300</bottom>
+                <top>240</top>
+                <bottom>210</bottom>
                 <texturefocus />
                 <texturenofocus />
                 <visible allowhiddenfocus="true">Control.HasFocus($PARAM[id])</visible>
@@ -187,14 +187,14 @@
         </definition>
     </include>
 
-    <!-- The drawing's 720x298 frame, as wide as the rows of the list, with its top edge level with the line under the clock. Everything below it is placed from the same edges. The image also holds the measuring lines, which overhang to the left and below -->
+    <!-- The drawing's 720x298 frame, ending just above the spotlight. Everything below it is placed from the same edges. The image also holds the measuring lines, which overhang to the left and below -->
     <include name="Process_Drawing">
         <param name="fallback" />
         <definition>
             <control type="group">
                 <right>0</right>
                 <width>720</width>
-                <top>110</top>
+                <top>240</top>
                 <height>520</height>
                 <control type="image">
                     <left>-50</left>
