@@ -6,6 +6,9 @@ Each release names the Arctic Fuse 3 version it is based on.
 
 ## [Unreleased]
 
+### Added
+- "Classic" choice for the splash image, which brings back the static mountain photos in place of the animated seasonal scenes.
+
 ## [1.0.0] - unreleased
 
 Based on Arctic Fuse 3 v3.3.3 by jurialmunkey.

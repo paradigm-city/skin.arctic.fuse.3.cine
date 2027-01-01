@@ -17,6 +17,8 @@
     <!-- Registered 1920x1080 image layers with separate animated weather overlays. -->
     <!-- Kodi weather codes: https://kodi.wiki/view/Weather_addons#Weather_Codes -->
     <expression name="Exp_StartUp_CustomImage">!String.IsEmpty(Skin.String(Startup.ImageFolder)) + !Skin.String(Startup.ImageFolder,special://skin/extras/backgrounds/launch/)</expression>
+    <!-- Cine: the static splash from before the layered scenes. It counts as a custom image, so no scene is loaded. -->
+    <expression name="Exp_StartUp_Classic">Skin.String(Startup.ImageFolder,special://skin/extras/backgrounds/classic/)</expression>
     <!-- Severe thunderstorms share lightning with storms and precipitation with heavy rain. -->
     <expression name="Exp_StartUp_Weather_SevereThunderstorm">String.IsEqual(Weather.FanartCode,3) | String.IsEqual(Weather.FanartCode,03)</expression>
     <expression name="Exp_StartUp_Weather_Thunderstorm">String.IsEqual(Weather.FanartCode,0) | String.IsEqual(Weather.FanartCode,00) | String.IsEqual(Weather.FanartCode,1) | String.IsEqual(Weather.FanartCode,01) | String.IsEqual(Weather.FanartCode,2) | String.IsEqual(Weather.FanartCode,02) | String.IsEqual(Weather.FanartCode,3) | String.IsEqual(Weather.FanartCode,03) | String.IsEqual(Weather.FanartCode,4) | String.IsEqual(Weather.FanartCode,04) | String.IsEqual(Weather.FanartCode,37) | String.IsEqual(Weather.FanartCode,38) | String.IsEqual(Weather.FanartCode,39) | String.IsEqual(Weather.FanartCode,45) | String.IsEqual(Weather.FanartCode,47)</expression>
